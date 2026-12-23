@@ -200,7 +200,7 @@ function OrderPage() {
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="rounded-2xl border border-border bg-card p-6">
           <div className="flex gap-5">
-            <PrizeImage src={order.slab_image} alt={order.slab_title} fit="contain" className="h-40 w-28 shrink-0 rounded-lg" />
+            <PrizeImage src={order.slab_image} alt={order.slab_title} className="h-32 w-32 shrink-0 rounded-lg" />
             <div className="min-w-0">
               <p className="font-heading text-lg font-semibold leading-snug text-foreground">{order.slab_title}</p>
               <p className="mt-1 text-sm text-muted-foreground">PSA 10 · Cert. {order.cert_number}</p>

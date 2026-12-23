@@ -38,7 +38,7 @@ function OrdersPage() {
             params={{ orderId: o.id }}
             className="flex items-center gap-4 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/40"
           >
-            <PrizeImage src={o.slab_image} alt={o.slab_title} className="h-16 w-12 shrink-0 rounded-lg" />
+            <PrizeImage src={o.slab_image} alt={o.slab_title} className="h-16 w-16 shrink-0 rounded-lg" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-foreground">{o.slab_title}</p>
               <p className="mt-1 font-mono text-xs text-muted-foreground">

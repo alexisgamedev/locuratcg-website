@@ -63,8 +63,8 @@ function SlabPage() {
                 key={side}
                 src={side === 'back' ? slab.image_back : slab.image_front}
                 alt={`${slab.card_name}, PSA 10, ${side === 'back' ? 'reverso' : 'frente'}`}
-                fit="contain"
-                className="aspect-[3/4] w-full rounded-xl"
+                fit="natural"
+                className="w-full rounded-xl"
               />
             </div>
             {slab.image_back && (

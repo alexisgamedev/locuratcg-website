@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ImageOff } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 /** Image with a neutral placeholder if the URL is missing or fails. */
@@ -11,8 +12,8 @@ export function PrizeImage({
   src?: string | null
   alt: string
   className?: string
-  /** contain shows the whole picture, without cropping */
-  fit?: 'cover' | 'contain'
+  /** cover fills the frame set by className; natural takes the picture's own shape, without cropping */
+  fit?: 'cover' | 'natural'
 }) {
   const [failed, setFailed] = useState(false)
   return (
@@ -23,11 +24,19 @@ export function PrizeImage({
           alt={alt}
           loading="lazy"
           onError={() => setFailed(true)}
-          className={cn('absolute inset-0 h-full w-full', fit === 'contain' ? 'object-contain' : 'object-cover')}
+          // natural: hold a square until the picture loads and its real ratio is known
+          className={fit === 'natural' ? 'block aspect-[auto_1/1] h-auto w-full' : 'absolute inset-0 h-full w-full object-cover'}
         />
       ) : (
-        <span className="absolute inset-0 grid place-items-center bg-gradient-to-br from-primary/10 via-secondary to-stone/10">
-          <span className="serial">Sin imagen</span>
+        <span
+          className={cn(
+            'grid place-items-center [container-type:inline-size] bg-gradient-to-br from-primary/10 via-secondary to-stone/10',
+            fit === 'natural' ? 'aspect-square' : 'absolute inset-0',
+          )}
+        >
+          {/* The text doesn't fit in thumbnails, so those show an icon */}
+          <ImageOff aria-hidden className="h-5 w-5 text-muted-foreground [@container(min-width:120px)]:hidden" />
+          <span className="serial sr-only [@container(min-width:120px)]:not-sr-only">Sin imagen</span>
         </span>
       )}
     </span>
