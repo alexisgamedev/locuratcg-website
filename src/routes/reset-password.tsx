@@ -7,7 +7,7 @@ import { resetPassword } from '@/server/functions'
 
 export const Route = createFileRoute('/reset-password')({
   validateSearch: (s: Record<string, unknown>): { token?: string } => ({ token: typeof s.token === 'string' ? s.token : undefined }),
-  head: () => ({ meta: [{ title: 'Elige una nueva contraseña — Locura TCG' }] }),
+  head: () => ({ meta: [{ title: 'Elige una nueva contraseña — Qolqa TCG' }] }),
   component: ResetPasswordPage,
 })
 

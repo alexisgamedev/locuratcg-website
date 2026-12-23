@@ -5,7 +5,7 @@ import { AuthCard, Field, FormError, SubmitButton } from '@/components/AuthCard'
 import { requestPasswordReset } from '@/server/functions'
 
 export const Route = createFileRoute('/forgot-password')({
-  head: () => ({ meta: [{ title: 'Restablecer contraseña — Locura TCG' }] }),
+  head: () => ({ meta: [{ title: 'Restablecer contraseña — Qolqa TCG' }] }),
   component: ForgotPasswordPage,
 })
 

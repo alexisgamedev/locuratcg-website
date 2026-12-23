@@ -1,4 +1,4 @@
-# Locura TCG
+# Qolqa TCG
 
 Membership club for Pokémon and One Piece card collectors in Peru. Members pay one monthly subscription and are automatically entered in every live raffle. Current status, launch to-dos and the file map are in `README.md`; update its "Where we are" section when a change makes it out of date.
 
@@ -28,10 +28,12 @@ Needs Node 22 (uses the built-in `node:sqlite`). To test without touching local 
 
 ## Conventions
 
+- Brand: Qolqa TCG (formerly Locura TCG, before that Pull Club). "Qolqa" is Quechua for vault. Palette on a dark background: Oro Antiguo `#BBA57B`, Marfil `#EEE8D8`, Piedra Andina `#818176`. The logo is drawn in `src/components/Logo.tsx`.
+- The database file `pullclub.db` and the `pc_session` cookie keep their old names on purpose: renaming them would lose data or sign everyone out.
 - Site text and user-facing errors are in Peruvian Spanish (informal "tú"). Code, comments, commits, PRs and docs are in English.
 - Money is in soles: use `formatSoles()` from `src/lib/utils.ts`. Culqi amounts are in céntimos (soles × 100).
 - Show dates in Lima time (`timeZone: 'America/Lima'`); store them as ISO UTC strings.
-- Style with the Tailwind theme colours (`primary`, `holo`, `gold`, `card`…) and the helper classes in `src/styles.css` (`serial`, `text-holo`, `glow-ion`).
+- Style with the Tailwind theme colours (`primary`, `stone`, `gold`, `card`…) and the helper classes in `src/styles.css` (`serial`, `text-gilded`, `glow-gold`).
 
 ## Architecture notes
 

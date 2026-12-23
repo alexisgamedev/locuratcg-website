@@ -9,7 +9,7 @@ import { PLAN } from '@/lib/plan'
 import { cancelMembership, getMyClub, listRaffles } from '@/server/functions'
 
 export const Route = createFileRoute('/_authed/dashboard')({
-  head: () => ({ meta: [{ title: 'Mi cuenta — Locura TCG' }] }),
+  head: () => ({ meta: [{ title: 'Mi cuenta — Qolqa TCG' }] }),
   component: DashboardPage,
 })
 

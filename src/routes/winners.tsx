@@ -9,7 +9,7 @@ import { listRaffles } from '@/server/functions'
 export const Route = createFileRoute('/winners')({
   head: () => ({
     meta: [
-      { title: 'Ganadores — Locura TCG' },
+      { title: 'Ganadores — Qolqa TCG' },
       { name: 'description', content: 'Todos los premios sorteados y el miembro que se los llevó.' },
     ],
   }),
@@ -49,12 +49,12 @@ function WinnersPage() {
                     {r.prize_name}
                   </h2>
                   <div className="mt-4 flex items-center gap-3 border-t border-border pt-4">
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-primary/25 to-holo/25 font-mono text-[11px] font-bold text-foreground ring-1 ring-border">
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-primary/25 to-stone/25 font-mono text-[11px] font-bold text-foreground ring-1 ring-border">
                       {(r.winner_initials || 'LT').slice(0, 2)}
                     </span>
                     <div>
                       <p className="text-sm font-semibold text-foreground">{r.winner_name || 'Miembro'}</p>
-                      <p className="serial mt-0.5">Miembro de Locura TCG</p>
+                      <p className="serial mt-0.5">Miembro de Qolqa TCG</p>
                     </div>
                     <span className="ml-auto font-mono text-[11px] text-muted-foreground">
                       {r.draws_at

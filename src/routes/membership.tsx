@@ -13,7 +13,7 @@ import { confirmPayment, getMyClub, startCheckout } from '@/server/functions'
 export const Route = createFileRoute('/membership')({
   head: () => ({
     meta: [
-      { title: 'Membresía — Locura TCG' },
+      { title: 'Membresía — Qolqa TCG' },
       {
         name: 'description',
         content:
@@ -53,7 +53,7 @@ function JoinButton() {
       type="button"
       onClick={() => (isAuthenticated ? join.mutate() : navigateToLogin())}
       disabled={join.isPending}
-      className="glow-ion relative mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+      className="glow-gold relative mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 disabled:opacity-60"
     >
       {join.isPending ? 'Abriendo pago seguro…' : isMember ? 'Agregar un mes más' : 'Unirme al club'}
       <ArrowRight className="h-4 w-4" />

@@ -36,7 +36,7 @@ export function SiteFooter() {
           <div>
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Un club de membresía para coleccionistas de TCG. Con una sola membresía participas
+              Qolqa significa “bóveda” en quechua. Somos un club de membresía para coleccionistas de TCG. Con una sola membresía participas
               automáticamente en todos los sorteos de Pokémon y One Piece.
             </p>
           </div>
@@ -56,7 +56,7 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="mt-14 flex flex-col gap-3 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Locura TCG. No se requiere compra donde la ley lo prohíba.</p>
+          <p>© {new Date().getFullYear()} Qolqa TCG. No se requiere compra donde la ley lo prohíba.</p>
           <p className="font-mono tracking-[0.2em]">18+ · JUEGA CON RESPONSABILIDAD</p>
         </div>
       </div>

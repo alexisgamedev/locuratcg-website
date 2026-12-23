@@ -27,7 +27,7 @@ function AdminRafflesPage() {
         </div>
         <Link
           to="/admin/raffles/new"
-          className="glow-ion inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+          className="glow-gold inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
         >
           <Plus className="h-4 w-4" /> Nuevo sorteo
         </Link>

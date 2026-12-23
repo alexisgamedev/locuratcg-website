@@ -15,7 +15,7 @@ export function PrizeImage({ src, alt, className }: { src?: string | null; alt: 
           className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (
-        <span className="absolute inset-0 grid place-items-center bg-gradient-to-br from-primary/10 via-secondary to-holo/10">
+        <span className="absolute inset-0 grid place-items-center bg-gradient-to-br from-primary/10 via-secondary to-stone/10">
           <span className="serial">Sin imagen</span>
         </span>
       )}

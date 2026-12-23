@@ -1,6 +1,7 @@
 import type { ComponentType, InputHTMLAttributes, ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Loader2 } from 'lucide-react'
+import { LogoStacked } from './Logo'
 
 /** Centered card used by login, register and password pages. */
 export function AuthCard({
@@ -18,8 +19,8 @@ export function AuthCard({
     <div className="relative flex min-h-screen items-center justify-center bg-background px-4 py-8 text-foreground">
       <div className="pointer-events-none absolute inset-0 halo-grid opacity-50" />
       <div className="relative w-full max-w-md">
-        <Link to="/" className="mb-8 block text-center font-display text-[13px] tracking-[0.22em]">
-          LOCURA TCG
+        <Link to="/" className="mb-8 block">
+          <LogoStacked className="mx-auto h-28 w-auto" />
         </Link>
         <div className="mb-8 text-center">
           <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary">

@@ -1,7 +1,7 @@
 /** The club's single subscription. Edit prices here. */
 export const PLAN = {
   id: 'member',
-  name: 'Membresía Locura TCG',
+  name: 'Membresía Qolqa TCG',
   /** Regular monthly price in Peruvian soles. */
   regularPricePen: 50,
   /** What is charged today, through Culqi. Set it equal to regularPricePen to end the discount. */

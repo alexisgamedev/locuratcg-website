@@ -8,7 +8,7 @@ import { register } from '@/server/functions'
 
 export const Route = createFileRoute('/register')({
   validateSearch: (s: Record<string, unknown>): { returnTo?: string } => ({ returnTo: typeof s.returnTo === 'string' ? s.returnTo : undefined }),
-  head: () => ({ meta: [{ title: 'Crear cuenta — Locura TCG' }] }),
+  head: () => ({ meta: [{ title: 'Crear cuenta — Qolqa TCG' }] }),
   component: RegisterPage,
 })
 
