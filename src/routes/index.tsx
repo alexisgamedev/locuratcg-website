@@ -7,11 +7,9 @@ import { FeaturedRaffle, pickFeaturedRaffle } from '@/components/FeaturedRaffle'
 import { RaffleCard } from '@/components/RaffleCard'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
-import { SlabCard } from '@/components/SlabCard'
-import type { Raffle, Slab } from '@/lib/types'
+import type { Raffle } from '@/lib/types'
 import { formatSoles } from '@/lib/utils'
 import { listRaffles } from '@/server/functions'
-import { listSlabs } from '@/server/store-functions'
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -24,10 +22,7 @@ export const Route = createFileRoute('/')({
       },
     ],
   }),
-  loader: async () => {
-    const [raffles, slabs] = await Promise.all([listRaffles(), listSlabs()])
-    return { raffles, slabs: slabs.filter((s) => s.status === 'available').slice(0, 4) }
-  },
+  loader: () => listRaffles(),
   component: HomePage,
 })
 
@@ -102,41 +97,35 @@ const STEPS = [
   },
 ]
 
-function Store({ slabs }: { slabs: Slab[] }) {
+function Store() {
   return (
     <section className="border-y border-border/70 bg-card/30">
-      <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <p className="serial">Tienda</p>
-            <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
-              Cartas PSA 10, listas para tu colección.
-            </h2>
-            <p className="mt-4 text-muted-foreground">
-              Cada carta es una pieza única, con un certificado que puedes verificar en la web de PSA. No necesitas ser
-              miembro para comprar.
-            </p>
-          </div>
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-24">
+        <img
+          src="/store-slabs.webp"
+          alt="Cartas de Pokémon y One Piece en slabs de PSA, abiertas en abanico"
+          width={1400}
+          height={1050}
+          loading="lazy"
+          className="h-auto w-full rounded-2xl border border-border"
+        />
+        <div className="max-w-xl">
+          <p className="serial">Tienda</p>
+          <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
+            Slabs PSA 10, listos para tu colección.
+          </h2>
+          <p className="mt-4 text-muted-foreground">
+            Vendemos cartas de Pokémon y One Piece graduadas PSA 10. Cada slab es una pieza única, con un certificado que
+            puedes verificar en la web de PSA. No necesitas ser miembro para comprar.
+          </p>
           <Link
             to="/store"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-border bg-card/60 px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-card"
+            className="mt-8 inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/60 px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-card"
           >
             Ver la tienda
             <ArrowRight className="h-4 w-4 text-primary" />
           </Link>
         </div>
-        {slabs.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-dashed border-border p-14 text-center">
-            <p className="font-heading text-lg text-foreground">Estamos preparando nuevas cartas.</p>
-            <p className="mt-2 text-sm text-muted-foreground">Vuelve pronto para ver las novedades.</p>
-          </div>
-        ) : (
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {slabs.map((s) => (
-              <SlabCard key={s.id} slab={s} />
-            ))}
-          </div>
-        )}
       </div>
     </section>
   )
@@ -273,7 +262,7 @@ function Faq() {
 }
 
 function HomePage() {
-  const { raffles, slabs } = Route.useLoaderData()
+  const raffles = Route.useLoaderData()
   const [game, setGame] = useState<GameFilterId>('all')
 
   const live = raffles.filter((r) => r.status === 'live')
@@ -316,7 +305,7 @@ function HomePage() {
           )}
         </section>
 
-        <Store slabs={slabs} />
+        <Store />
         <Membership />
         <HallOfFame winners={drawn} />
         <Faq />

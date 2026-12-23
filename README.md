@@ -16,7 +16,7 @@ _Last updated: 2026-12-23._
 | --- | --- |
 | Membership | One plan: S/ 30 a month at launch (regular price S/ 50). Each payment covers 30 days. |
 | Raffles | Every active member is in every live raffle automatically, with equal odds. |
-| Home page | The hero features the live raffle with the highest prize value (ties: the one that draws first). Below the raffles it shows the 4 newest slabs on sale, then the membership. |
+| Home page | The hero features the live raffle with the highest prize value (ties: the one that draws first). Below the raffles come a store section (its photo, `public/store-slabs.webp`, is a placeholder) and the membership. |
 | Store | PSA 10 slabs only, at `/store`. Paid by card (Culqi) or by Yape/Plin arranged over WhatsApp. Flat-fee shipping or arranged pickup in Lima. |
 | Admin | Raffles, slabs and store orders, with image uploads. |
 | Language and currency | Peruvian Spanish; all amounts in soles. |
