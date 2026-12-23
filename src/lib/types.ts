@@ -71,3 +71,80 @@ export interface RaffleInput {
   draws_at: string | null
   status: 'draft' | 'live'
 }
+
+export type SlabStatus = 'draft' | 'available' | 'reserved' | 'sold'
+
+/** A PSA 10 graded card for sale. Every slab is a single physical item, identified by its PSA cert number. */
+export interface Slab {
+  id: string
+  game: Game
+  card_name: string
+  set_name: string | null
+  card_number: string | null
+  year: number | null
+  language: string | null
+  cert_number: string
+  /** Whole soles */
+  price_pen: number
+  image_front: string | null
+  image_back: string | null
+  description: string | null
+  status: SlabStatus
+  created_date: string
+  updated_date: string
+}
+
+export type SlabInput = Omit<Slab, 'id' | 'status' | 'created_date' | 'updated_date'> & {
+  id?: string
+  status: 'draft' | 'available'
+}
+
+export type DeliveryMethod = 'shipping_lima' | 'shipping_provinces' | 'pickup'
+export type PaymentMethod = 'culqi' | 'whatsapp'
+/** processing: a card charge was sent and its result isn't known yet. */
+export type OrderStatus = 'pending' | 'processing' | 'paid' | 'fulfilled' | 'canceled'
+
+export interface Order {
+  id: string
+  /** Short code the customer and the shop use to talk about the order */
+  code: string
+  user_id: string
+  slab_id: string
+  slab_title: string
+  cert_number: string
+  slab_image: string | null
+  /** Amounts in whole soles */
+  price_pen: number
+  shipping_pen: number
+  total_pen: number
+  delivery: DeliveryMethod
+  recipient_name: string
+  phone: string
+  address: string | null
+  payment_method: PaymentMethod
+  status: OrderStatus
+  provider_charge_id: string | null
+  /** Tracking number or delivery details, written by the admin */
+  delivery_note: string | null
+  /** When an unpaid order releases its slab */
+  expires_at: string | null
+  created_date: string
+  updated_date: string
+}
+
+export interface OrderInput {
+  slabId: string
+  /** The total the customer saw, so a price change can't surprise them */
+  expectedTotal: number
+  delivery: DeliveryMethod
+  recipientName: string
+  phone: string
+  address: string
+  paymentMethod: PaymentMethod
+}
+
+export interface StoreConfig {
+  cardEnabled: boolean
+  /** WhatsApp number in international format, or null when it isn't set */
+  whatsapp: string | null
+}

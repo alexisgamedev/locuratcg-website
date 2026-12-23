@@ -21,11 +21,19 @@ export function useCountdown(target: string | null) {
   return left
 }
 
-export function Countdown({ target, className = '' }: { target: string | null; className?: string }) {
+export function Countdown({
+  target,
+  className = '',
+  endedLabel = 'SORTEO MUY PRONTO',
+}: {
+  target: string | null
+  className?: string
+  endedLabel?: string
+}) {
   const left = useCountdown(target)
 
   if (!left) {
-    return <span className={`font-mono text-xs tracking-widest text-muted-foreground ${className}`}>SORTEO MUY PRONTO</span>
+    return <span className={`font-mono text-xs tracking-widest text-muted-foreground ${className}`}>{endedLabel}</span>
   }
 
   const parts = [

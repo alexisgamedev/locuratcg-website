@@ -3,7 +3,16 @@ import { cn } from '@/lib/utils'
 
 export type GameFilterId = (typeof GAME_FILTERS)[number]['id']
 
-export function GameFilter({ value, onChange }: { value: GameFilterId; onChange: (v: GameFilterId) => void }) {
+export function GameFilter({
+  value,
+  onChange,
+  allLabel,
+}: {
+  value: GameFilterId
+  onChange: (v: GameFilterId) => void
+  /** Replaces the default "all prizes" label */
+  allLabel?: string
+}) {
   return (
     <div className="no-scrollbar flex gap-2 overflow-x-auto">
       {GAME_FILTERS.map((f) => (
@@ -18,7 +27,7 @@ export function GameFilter({ value, onChange }: { value: GameFilterId; onChange:
               : 'border-border bg-card/50 text-muted-foreground hover:text-foreground',
           )}
         >
-          {f.label}
+          {f.id === 'all' && allLabel ? allLabel : f.label}
         </button>
       ))}
     </div>

@@ -1,12 +1,11 @@
-import { useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useState, type FormEvent } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { ImageUp, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
-import { PrizeImage } from '@/components/PrizeImage'
 import { GAME_LABELS } from '@/lib/games'
 import type { Game, Raffle, RaffleInput } from '@/lib/types'
-import { saveRaffle, uploadImage } from '@/server/admin-functions'
+import { saveRaffle } from '@/server/admin-functions'
+import { ImagePicker, inputClass, Row } from './form'
 
 /** ISO timestamp -> value for <input type="datetime-local"> in the admin's own time zone. */
 function toLocalInput(iso: string | null) {
@@ -23,23 +22,10 @@ function defaultDrawDate() {
   return toLocalInput(d.toISOString())
 }
 
-const inputClass =
-  'mt-2 flex h-11 w-full rounded-md border border-input bg-background/60 px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-
-function Row({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
-  return (
-    <label className="block">
-      <span className="text-sm font-medium text-foreground">{label}</span>
-      {children}
-      {hint && <span className="mt-1.5 block text-xs text-muted-foreground">{hint}</span>}
-    </label>
-  )
-}
-
 export function RaffleForm({ raffle, onSaved }: { raffle?: Raffle; onSaved?: () => void }) {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
-  const fileInput = useRef<HTMLInputElement>(null)
+  const [uploading, setUploading] = useState(false)
   const [form, setForm] = useState({
     game: (raffle?.game ?? 'pokemon') as Game,
     prize_name: raffle?.prize_name ?? '',
@@ -50,16 +36,6 @@ export function RaffleForm({ raffle, onSaved }: { raffle?: Raffle; onSaved?: () 
   })
   const set = (key: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [key]: e.target.value }))
-
-  const upload = useMutation({
-    mutationFn: (file: File) => {
-      const data = new FormData()
-      data.append('file', file)
-      return uploadImage({ data })
-    },
-    onSuccess: ({ url }) => setForm((f) => ({ ...f, prize_image: url })),
-    onError: (e: Error) => toast.error(e.message),
-  })
 
   const save = useMutation({
     mutationFn: (status: 'draft' | 'live') => {
@@ -90,42 +66,19 @@ export function RaffleForm({ raffle, onSaved }: { raffle?: Raffle; onSaved?: () 
   }
 
   const isLive = raffle?.status === 'live'
-  const busy = save.isPending || upload.isPending
+  const busy = save.isPending || uploading
 
   return (
     <form onSubmit={submit} className="mt-8 space-y-6 rounded-2xl border border-border bg-card p-6 sm:p-8">
       <div className="grid gap-6 sm:grid-cols-[180px_1fr]">
-        <div>
-          <span className="text-sm font-medium text-foreground">Imagen del premio</span>
-          <button
-            type="button"
-            onClick={() => fileInput.current?.click()}
-            className="group relative mt-2 block w-full overflow-hidden rounded-xl border border-dashed border-border hover:border-primary/50"
-          >
-            <PrizeImage src={form.prize_image} alt="Premio" className="aspect-[4/3] w-full" />
-            <span className="absolute inset-0 grid place-items-center bg-black/50 text-xs font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">
-              {upload.isPending ? (
-                <Loader2 className="h-5 w-5 animate-spin" />
-              ) : (
-                <span className="flex items-center gap-1.5">
-                  <ImageUp className="h-4 w-4" /> Subir
-                </span>
-              )}
-            </span>
-          </button>
-          <input
-            ref={fileInput}
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif"
-            className="hidden"
-            onChange={(e) => {
-              const file = e.target.files?.[0]
-              if (file) upload.mutate(file)
-              e.target.value = ''
-            }}
-          />
-          <p className="mt-1.5 text-xs text-muted-foreground">JPG, PNG o WebP, hasta 5 MB. En formato 4:3 se ve mejor.</p>
-        </div>
+        <ImagePicker
+          label="Imagen del premio"
+          hint="JPG, PNG o WebP, hasta 5 MB. En formato 4:3 se ve mejor."
+          className="aspect-[4/3]"
+          value={form.prize_image}
+          onChange={(url) => setForm((f) => ({ ...f, prize_image: url }))}
+          onBusyChange={setUploading}
+        />
 
         <div className="space-y-5">
           <Row label="Nombre del premio">

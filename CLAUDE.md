@@ -1,6 +1,6 @@
 # Qolqa TCG
 
-Membership club for Pokémon and One Piece card collectors in Peru. Members pay one monthly subscription and are automatically entered in every live raffle. Current status, launch to-dos and the file map are in `README.md`; update its "Where we are" section when a change makes it out of date.
+Membership club for Pokémon and One Piece card collectors in Peru. Members pay one monthly subscription and are automatically entered in every live raffle. It also has a store selling PSA 10 slabs. Current status, launch to-dos and the file map are in `README.md`; update its "Where we are" section when a change makes it out of date.
 
 ## Commands
 
@@ -24,6 +24,8 @@ Needs Node 22 (uses the built-in `node:sqlite`). To test without touching local 
 - **Equal odds:** each member counts once per raffle.
 - While a raffle is live, `entries_count` is computed from active members. At the draw, the participants are saved to `entries` and the count is fixed.
 - The hero shows the live raffle with the highest `retail_value` (`pickFeaturedRaffle`).
+- **Store: PSA 10 slabs only.** The grade is fixed, never a field. Each slab is one physical item with a unique cert number. Any signed-in account can buy; no membership needed.
+- Shipping fees and reservation times live in `src/lib/store.ts`. A `null` fee means that option isn't offered. The WhatsApp number comes from `WHATSAPP_NUMBER`.
 - Nothing renews automatically. Paying early adds 30 days to the current period.
 
 ## Conventions
@@ -41,6 +43,8 @@ Needs Node 22 (uses the built-in `node:sqlite`). To test without touching local 
 - `*.server.ts` files are server-only. The client calls the server functions in `src/server/functions.ts` and `src/server/admin-functions.ts`; each one must check `requireUser()` or `requireAdmin()` itself.
 - `src/routeTree.gen.ts` is generated. Don't edit it.
 - Draw logic exists twice: `src/server/draw.server.ts` and `scripts/draw.mjs`. Change both together.
+- Change order or slab status only through `src/server/orders.server.ts`: it keeps both in step inside a transaction. An order is `processing` while its card is charged and stays there if the result is unknown; never release or re-charge it automatically.
+- Expired store reservations are released on the next store read (`releaseExpiredOrders`).
 - There is no scheduler: due raffles are drawn the next time someone loads raffle data (`drawDueRaffles`).
 - There is no migration system. The schema uses `CREATE TABLE IF NOT EXISTS`, so editing it does not change existing databases.
 - Columns left from the old points model (`entry_cost_points`, `monthly_points`, `points_spent`, `tickets`…) are unused, but older databases still require values for some of them. Keep writing the placeholder values in inserts.

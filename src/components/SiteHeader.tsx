@@ -6,6 +6,7 @@ import { Logo } from './Logo'
 
 const NAV = [
   { to: '/raffles', label: 'Sorteos' },
+  { to: '/store', label: 'Tienda' },
   { to: '/membership', label: 'Membresía' },
   { to: '/winners', label: 'Ganadores' },
   { to: '/rules', label: 'Cómo funciona' },

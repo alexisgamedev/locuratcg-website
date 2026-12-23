@@ -21,11 +21,20 @@ import { Route as RulesRouteImport } from './routes/rules'
 import { Route as WinnersRouteImport } from './routes/winners'
 import { Route as AuthedDashboardRouteImport } from './routes/_authed/dashboard'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminOrdersRouteImport } from './routes/admin/orders'
 import { Route as RafflesIndexRouteImport } from './routes/raffles/index'
 import { Route as RafflesRaffleIdRouteImport } from './routes/raffles/$raffleId'
+import { Route as StoreIndexRouteImport } from './routes/store/index'
+import { Route as StoreSlabIdRouteImport } from './routes/store/$slabId'
 import { Route as UploadsFileRouteImport } from './routes/uploads/$file'
+import { Route as AuthedCheckoutSlabIdRouteImport } from './routes/_authed/checkout/$slabId'
+import { Route as AuthedOrdersIndexRouteImport } from './routes/_authed/orders/index'
+import { Route as AuthedOrdersOrderIdRouteImport } from './routes/_authed/orders/$orderId'
 import { Route as AdminRafflesRaffleIdRouteImport } from './routes/admin/raffles/$raffleId'
 import { Route as AdminRafflesNewRouteImport } from './routes/admin/raffles/new'
+import { Route as AdminSlabsIndexRouteImport } from './routes/admin/slabs/index'
+import { Route as AdminSlabsSlabIdRouteImport } from './routes/admin/slabs/$slabId'
+import { Route as AdminSlabsNewRouteImport } from './routes/admin/slabs/new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -86,6 +95,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminOrdersRoute = AdminOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AdminRoute,
+} as any)
 const RafflesIndexRoute = RafflesIndexRouteImport.update({
   id: '/raffles/',
   path: '/raffles/',
@@ -96,10 +110,35 @@ const RafflesRaffleIdRoute = RafflesRaffleIdRouteImport.update({
   path: '/raffles/$raffleId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StoreIndexRoute = StoreIndexRouteImport.update({
+  id: '/store/',
+  path: '/store/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoreSlabIdRoute = StoreSlabIdRouteImport.update({
+  id: '/store/$slabId',
+  path: '/store/$slabId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UploadsFileRoute = UploadsFileRouteImport.update({
   id: '/uploads/$file',
   path: '/uploads/$file',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthedCheckoutSlabIdRoute = AuthedCheckoutSlabIdRouteImport.update({
+  id: '/checkout/$slabId',
+  path: '/checkout/$slabId',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedOrdersIndexRoute = AuthedOrdersIndexRouteImport.update({
+  id: '/orders/',
+  path: '/orders/',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedOrdersOrderIdRoute = AuthedOrdersOrderIdRouteImport.update({
+  id: '/orders/$orderId',
+  path: '/orders/$orderId',
+  getParentRoute: () => AuthedRoute,
 } as any)
 const AdminRafflesRaffleIdRoute = AdminRafflesRaffleIdRouteImport.update({
   id: '/raffles/$raffleId',
@@ -109,6 +148,21 @@ const AdminRafflesRaffleIdRoute = AdminRafflesRaffleIdRouteImport.update({
 const AdminRafflesNewRoute = AdminRafflesNewRouteImport.update({
   id: '/raffles/new',
   path: '/raffles/new',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSlabsIndexRoute = AdminSlabsIndexRouteImport.update({
+  id: '/slabs/',
+  path: '/slabs/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSlabsSlabIdRoute = AdminSlabsSlabIdRouteImport.update({
+  id: '/slabs/$slabId',
+  path: '/slabs/$slabId',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSlabsNewRoute = AdminSlabsNewRouteImport.update({
+  id: '/slabs/new',
+  path: '/slabs/new',
   getParentRoute: () => AdminRoute,
 } as any)
 
@@ -123,12 +177,21 @@ export interface FileRoutesByFullPath {
   '/rules': typeof RulesRoute
   '/winners': typeof WinnersRoute
   '/dashboard': typeof AuthedDashboardRoute
+  '/admin/orders': typeof AdminOrdersRoute
   '/raffles/$raffleId': typeof RafflesRaffleIdRoute
+  '/store/$slabId': typeof StoreSlabIdRoute
   '/uploads/$file': typeof UploadsFileRoute
   '/admin/': typeof AdminIndexRoute
   '/raffles/': typeof RafflesIndexRoute
+  '/store/': typeof StoreIndexRoute
+  '/checkout/$slabId': typeof AuthedCheckoutSlabIdRoute
+  '/orders/$orderId': typeof AuthedOrdersOrderIdRoute
   '/admin/raffles/$raffleId': typeof AdminRafflesRaffleIdRoute
   '/admin/raffles/new': typeof AdminRafflesNewRoute
+  '/admin/slabs/$slabId': typeof AdminSlabsSlabIdRoute
+  '/admin/slabs/new': typeof AdminSlabsNewRoute
+  '/orders/': typeof AuthedOrdersIndexRoute
+  '/admin/slabs/': typeof AdminSlabsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -140,12 +203,21 @@ export interface FileRoutesByTo {
   '/rules': typeof RulesRoute
   '/winners': typeof WinnersRoute
   '/dashboard': typeof AuthedDashboardRoute
+  '/admin/orders': typeof AdminOrdersRoute
   '/raffles/$raffleId': typeof RafflesRaffleIdRoute
+  '/store/$slabId': typeof StoreSlabIdRoute
   '/uploads/$file': typeof UploadsFileRoute
   '/admin': typeof AdminIndexRoute
   '/raffles': typeof RafflesIndexRoute
+  '/store': typeof StoreIndexRoute
+  '/checkout/$slabId': typeof AuthedCheckoutSlabIdRoute
+  '/orders/$orderId': typeof AuthedOrdersOrderIdRoute
   '/admin/raffles/$raffleId': typeof AdminRafflesRaffleIdRoute
   '/admin/raffles/new': typeof AdminRafflesNewRoute
+  '/admin/slabs/$slabId': typeof AdminSlabsSlabIdRoute
+  '/admin/slabs/new': typeof AdminSlabsNewRoute
+  '/orders': typeof AuthedOrdersIndexRoute
+  '/admin/slabs': typeof AdminSlabsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -160,12 +232,21 @@ export interface FileRoutesById {
   '/rules': typeof RulesRoute
   '/winners': typeof WinnersRoute
   '/_authed/dashboard': typeof AuthedDashboardRoute
+  '/admin/orders': typeof AdminOrdersRoute
   '/raffles/$raffleId': typeof RafflesRaffleIdRoute
+  '/store/$slabId': typeof StoreSlabIdRoute
   '/uploads/$file': typeof UploadsFileRoute
   '/admin/': typeof AdminIndexRoute
   '/raffles/': typeof RafflesIndexRoute
+  '/store/': typeof StoreIndexRoute
+  '/_authed/checkout/$slabId': typeof AuthedCheckoutSlabIdRoute
+  '/_authed/orders/$orderId': typeof AuthedOrdersOrderIdRoute
   '/admin/raffles/$raffleId': typeof AdminRafflesRaffleIdRoute
   '/admin/raffles/new': typeof AdminRafflesNewRoute
+  '/admin/slabs/$slabId': typeof AdminSlabsSlabIdRoute
+  '/admin/slabs/new': typeof AdminSlabsNewRoute
+  '/_authed/orders/': typeof AuthedOrdersIndexRoute
+  '/admin/slabs/': typeof AdminSlabsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -180,12 +261,21 @@ export interface FileRouteTypes {
     | '/rules'
     | '/winners'
     | '/dashboard'
+    | '/admin/orders'
     | '/raffles/$raffleId'
+    | '/store/$slabId'
     | '/uploads/$file'
     | '/admin/'
     | '/raffles/'
+    | '/store/'
+    | '/checkout/$slabId'
+    | '/orders/$orderId'
     | '/admin/raffles/$raffleId'
     | '/admin/raffles/new'
+    | '/admin/slabs/$slabId'
+    | '/admin/slabs/new'
+    | '/orders/'
+    | '/admin/slabs/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -197,12 +287,21 @@ export interface FileRouteTypes {
     | '/rules'
     | '/winners'
     | '/dashboard'
+    | '/admin/orders'
     | '/raffles/$raffleId'
+    | '/store/$slabId'
     | '/uploads/$file'
     | '/admin'
     | '/raffles'
+    | '/store'
+    | '/checkout/$slabId'
+    | '/orders/$orderId'
     | '/admin/raffles/$raffleId'
     | '/admin/raffles/new'
+    | '/admin/slabs/$slabId'
+    | '/admin/slabs/new'
+    | '/orders'
+    | '/admin/slabs'
   id:
     | '__root__'
     | '/'
@@ -216,12 +315,21 @@ export interface FileRouteTypes {
     | '/rules'
     | '/winners'
     | '/_authed/dashboard'
+    | '/admin/orders'
     | '/raffles/$raffleId'
+    | '/store/$slabId'
     | '/uploads/$file'
     | '/admin/'
     | '/raffles/'
+    | '/store/'
+    | '/_authed/checkout/$slabId'
+    | '/_authed/orders/$orderId'
     | '/admin/raffles/$raffleId'
     | '/admin/raffles/new'
+    | '/admin/slabs/$slabId'
+    | '/admin/slabs/new'
+    | '/_authed/orders/'
+    | '/admin/slabs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -236,8 +344,10 @@ export interface RootRouteChildren {
   RulesRoute: typeof RulesRoute
   WinnersRoute: typeof WinnersRoute
   RafflesRaffleIdRoute: typeof RafflesRaffleIdRoute
+  StoreSlabIdRoute: typeof StoreSlabIdRoute
   UploadsFileRoute: typeof UploadsFileRoute
   RafflesIndexRoute: typeof RafflesIndexRoute
+  StoreIndexRoute: typeof StoreIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -326,6 +436,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/orders': {
+      id: '/admin/orders'
+      path: '/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AdminOrdersRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/raffles/': {
       id: '/raffles/'
       path: '/raffles'
@@ -340,12 +457,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RafflesRaffleIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/store/': {
+      id: '/store/'
+      path: '/store'
+      fullPath: '/store/'
+      preLoaderRoute: typeof StoreIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/store/$slabId': {
+      id: '/store/$slabId'
+      path: '/store/$slabId'
+      fullPath: '/store/$slabId'
+      preLoaderRoute: typeof StoreSlabIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/uploads/$file': {
       id: '/uploads/$file'
       path: '/uploads/$file'
       fullPath: '/uploads/$file'
       preLoaderRoute: typeof UploadsFileRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authed/checkout/$slabId': {
+      id: '/_authed/checkout/$slabId'
+      path: '/checkout/$slabId'
+      fullPath: '/checkout/$slabId'
+      preLoaderRoute: typeof AuthedCheckoutSlabIdRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/orders/': {
+      id: '/_authed/orders/'
+      path: '/orders'
+      fullPath: '/orders/'
+      preLoaderRoute: typeof AuthedOrdersIndexRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/orders/$orderId': {
+      id: '/_authed/orders/$orderId'
+      path: '/orders/$orderId'
+      fullPath: '/orders/$orderId'
+      preLoaderRoute: typeof AuthedOrdersOrderIdRouteImport
+      parentRoute: typeof AuthedRoute
     }
     '/admin/raffles/$raffleId': {
       id: '/admin/raffles/$raffleId'
@@ -361,30 +513,65 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRafflesNewRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/slabs/': {
+      id: '/admin/slabs/'
+      path: '/slabs'
+      fullPath: '/admin/slabs/'
+      preLoaderRoute: typeof AdminSlabsIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/slabs/$slabId': {
+      id: '/admin/slabs/$slabId'
+      path: '/slabs/$slabId'
+      fullPath: '/admin/slabs/$slabId'
+      preLoaderRoute: typeof AdminSlabsSlabIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/slabs/new': {
+      id: '/admin/slabs/new'
+      path: '/slabs/new'
+      fullPath: '/admin/slabs/new'
+      preLoaderRoute: typeof AdminSlabsNewRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
 interface AuthedRouteChildren {
   AuthedDashboardRoute: typeof AuthedDashboardRoute
+  AuthedCheckoutSlabIdRoute: typeof AuthedCheckoutSlabIdRoute
+  AuthedOrdersOrderIdRoute: typeof AuthedOrdersOrderIdRoute
+  AuthedOrdersIndexRoute: typeof AuthedOrdersIndexRoute
 }
 
 const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedDashboardRoute: AuthedDashboardRoute,
+  AuthedCheckoutSlabIdRoute: AuthedCheckoutSlabIdRoute,
+  AuthedOrdersOrderIdRoute: AuthedOrdersOrderIdRoute,
+  AuthedOrdersIndexRoute: AuthedOrdersIndexRoute,
 }
 
 const AuthedRouteWithChildren =
   AuthedRoute._addFileChildren(AuthedRouteChildren)
 
 interface AdminRouteChildren {
+  AdminOrdersRoute: typeof AdminOrdersRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminRafflesRaffleIdRoute: typeof AdminRafflesRaffleIdRoute
   AdminRafflesNewRoute: typeof AdminRafflesNewRoute
+  AdminSlabsSlabIdRoute: typeof AdminSlabsSlabIdRoute
+  AdminSlabsNewRoute: typeof AdminSlabsNewRoute
+  AdminSlabsIndexRoute: typeof AdminSlabsIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminOrdersRoute: AdminOrdersRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminRafflesRaffleIdRoute: AdminRafflesRaffleIdRoute,
   AdminRafflesNewRoute: AdminRafflesNewRoute,
+  AdminSlabsSlabIdRoute: AdminSlabsSlabIdRoute,
+  AdminSlabsNewRoute: AdminSlabsNewRoute,
+  AdminSlabsIndexRoute: AdminSlabsIndexRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
@@ -401,8 +588,10 @@ const rootRouteChildren: RootRouteChildren = {
   RulesRoute: RulesRoute,
   WinnersRoute: WinnersRoute,
   RafflesRaffleIdRoute: RafflesRaffleIdRoute,
+  StoreSlabIdRoute: StoreSlabIdRoute,
   UploadsFileRoute: UploadsFileRoute,
   RafflesIndexRoute: RafflesIndexRoute,
+  StoreIndexRoute: StoreIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

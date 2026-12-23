@@ -6,12 +6,17 @@ export function culqiConfigured() {
   return Boolean(process.env.CULQI_PUBLIC_KEY && process.env.CULQI_SECRET_KEY)
 }
 
+/** The charge may or may not have gone through: don't let the customer simply pay again. */
+export class ChargeUnknownError extends Error {}
+
 export async function createCharge(opts: {
   tokenId: string
   amountCents: number
   email: string
   description: string
 }) {
+  const unknown = () =>
+    new ChargeUnknownError('No pudimos confirmar el resultado del pago. No vuelvas a pagar: escríbenos para verificarlo.')
   const res = await fetch('https://api.culqi.com/v2/charges', {
     method: 'POST',
     headers: {
@@ -25,8 +30,15 @@ export async function createCharge(opts: {
       source_id: opts.tokenId,
       description: opts.description.slice(0, 80),
     }),
+    signal: AbortSignal.timeout(45_000),
+  }).catch(() => {
+    throw unknown()
   })
-  const body = (await res.json().catch(() => ({}))) as {
+  if (res.status >= 500) throw unknown()
+  const body = (await res.json().catch(() => {
+    if (res.ok) throw unknown()
+    return {}
+  })) as {
     id?: string
     outcome?: { type?: string; user_message?: string }
     user_message?: string
