@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ImageOff } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 /** Image with a neutral placeholder if the URL is missing or fails. */
@@ -29,11 +30,13 @@ export function PrizeImage({
       ) : (
         <span
           className={cn(
-            'grid place-items-center bg-gradient-to-br from-primary/10 via-secondary to-stone/10',
+            'grid place-items-center [container-type:inline-size] bg-gradient-to-br from-primary/10 via-secondary to-stone/10',
             fit === 'natural' ? 'aspect-square' : 'absolute inset-0',
           )}
         >
-          <span className="serial">Sin imagen</span>
+          {/* The text doesn't fit in thumbnails, so those show an icon */}
+          <ImageOff aria-hidden className="h-5 w-5 text-muted-foreground [@container(min-width:120px)]:hidden" />
+          <span className="serial sr-only [@container(min-width:120px)]:not-sr-only">Sin imagen</span>
         </span>
       )}
     </span>
