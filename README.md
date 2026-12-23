@@ -58,6 +58,7 @@ Access is limited to the emails in the `ADMIN_EMAILS` environment variable (comm
 Manage slabs at `/admin/slabs` and orders at `/admin/orders`.
 
 - Each slab is one physical card, identified by its PSA certificate number. The grade is always 10, so there is no field for it.
+- **Adding several at once:** `/admin/slabs/import` takes a `listings.json` and its photos, shows a preview, and saves them as drafts or puts them on sale. The `qolqa-slab-listings` Claude skill makes that file from slab photos; the format is read in `src/lib/slab-import.ts`.
 - Placing an order reserves the slab: 20 minutes for card payments, 24 hours for Yape/Plin. Unpaid orders are canceled after that and the slab goes back on sale the next time anyone loads the store.
 - **Card:** a successful charge marks the order paid and the slab sold.
 - **Yape/Plin:** the customer gets a WhatsApp link with the order already written out. Once the money arrives, press **Confirmar pago** on the order.

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
-import { Plus } from 'lucide-react'
+import { FileUp, Plus } from 'lucide-react'
 import { PrizeImage } from '@/components/PrizeImage'
 import { StatusBadge } from '@/components/admin/StatusBadge'
 import { DELIVERY_METHODS } from '@/lib/store'
@@ -30,12 +30,20 @@ function AdminSlabsPage() {
           <p className="serial">Admin</p>
           <h1 className="mt-3 font-display text-3xl text-foreground">Tienda PSA 10</h1>
         </div>
-        <Link
-          to="/admin/slabs/new"
-          className="glow-gold inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
-        >
-          <Plus className="h-4 w-4" /> Nueva carta
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            to="/admin/slabs/import"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground"
+          >
+            <FileUp className="h-4 w-4" /> Importar
+          </Link>
+          <Link
+            to="/admin/slabs/new"
+            className="glow-gold inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+          >
+            <Plus className="h-4 w-4" /> Nueva carta
+          </Link>
+        </div>
       </div>
 
       {missing.length > 0 && (

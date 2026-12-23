@@ -34,6 +34,7 @@ import { Route as AdminRafflesRaffleIdRouteImport } from './routes/admin/raffles
 import { Route as AdminRafflesNewRouteImport } from './routes/admin/raffles/new'
 import { Route as AdminSlabsIndexRouteImport } from './routes/admin/slabs/index'
 import { Route as AdminSlabsSlabIdRouteImport } from './routes/admin/slabs/$slabId'
+import { Route as AdminSlabsImportRouteImport } from './routes/admin/slabs/import'
 import { Route as AdminSlabsNewRouteImport } from './routes/admin/slabs/new'
 
 const IndexRoute = IndexRouteImport.update({
@@ -160,6 +161,11 @@ const AdminSlabsSlabIdRoute = AdminSlabsSlabIdRouteImport.update({
   path: '/slabs/$slabId',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminSlabsImportRoute = AdminSlabsImportRouteImport.update({
+  id: '/slabs/import',
+  path: '/slabs/import',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminSlabsNewRoute = AdminSlabsNewRouteImport.update({
   id: '/slabs/new',
   path: '/slabs/new',
@@ -189,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/admin/raffles/$raffleId': typeof AdminRafflesRaffleIdRoute
   '/admin/raffles/new': typeof AdminRafflesNewRoute
   '/admin/slabs/$slabId': typeof AdminSlabsSlabIdRoute
+  '/admin/slabs/import': typeof AdminSlabsImportRoute
   '/admin/slabs/new': typeof AdminSlabsNewRoute
   '/orders/': typeof AuthedOrdersIndexRoute
   '/admin/slabs/': typeof AdminSlabsIndexRoute
@@ -215,6 +222,7 @@ export interface FileRoutesByTo {
   '/admin/raffles/$raffleId': typeof AdminRafflesRaffleIdRoute
   '/admin/raffles/new': typeof AdminRafflesNewRoute
   '/admin/slabs/$slabId': typeof AdminSlabsSlabIdRoute
+  '/admin/slabs/import': typeof AdminSlabsImportRoute
   '/admin/slabs/new': typeof AdminSlabsNewRoute
   '/orders': typeof AuthedOrdersIndexRoute
   '/admin/slabs': typeof AdminSlabsIndexRoute
@@ -244,6 +252,7 @@ export interface FileRoutesById {
   '/admin/raffles/$raffleId': typeof AdminRafflesRaffleIdRoute
   '/admin/raffles/new': typeof AdminRafflesNewRoute
   '/admin/slabs/$slabId': typeof AdminSlabsSlabIdRoute
+  '/admin/slabs/import': typeof AdminSlabsImportRoute
   '/admin/slabs/new': typeof AdminSlabsNewRoute
   '/_authed/orders/': typeof AuthedOrdersIndexRoute
   '/admin/slabs/': typeof AdminSlabsIndexRoute
@@ -273,6 +282,7 @@ export interface FileRouteTypes {
     | '/admin/raffles/$raffleId'
     | '/admin/raffles/new'
     | '/admin/slabs/$slabId'
+    | '/admin/slabs/import'
     | '/admin/slabs/new'
     | '/orders/'
     | '/admin/slabs/'
@@ -299,6 +309,7 @@ export interface FileRouteTypes {
     | '/admin/raffles/$raffleId'
     | '/admin/raffles/new'
     | '/admin/slabs/$slabId'
+    | '/admin/slabs/import'
     | '/admin/slabs/new'
     | '/orders'
     | '/admin/slabs'
@@ -327,6 +338,7 @@ export interface FileRouteTypes {
     | '/admin/raffles/$raffleId'
     | '/admin/raffles/new'
     | '/admin/slabs/$slabId'
+    | '/admin/slabs/import'
     | '/admin/slabs/new'
     | '/_authed/orders/'
     | '/admin/slabs/'
@@ -527,6 +539,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSlabsSlabIdRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/slabs/import': {
+      id: '/admin/slabs/import'
+      path: '/slabs/import'
+      fullPath: '/admin/slabs/import'
+      preLoaderRoute: typeof AdminSlabsImportRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/slabs/new': {
       id: '/admin/slabs/new'
       path: '/slabs/new'
@@ -560,6 +579,7 @@ interface AdminRouteChildren {
   AdminRafflesRaffleIdRoute: typeof AdminRafflesRaffleIdRoute
   AdminRafflesNewRoute: typeof AdminRafflesNewRoute
   AdminSlabsSlabIdRoute: typeof AdminSlabsSlabIdRoute
+  AdminSlabsImportRoute: typeof AdminSlabsImportRoute
   AdminSlabsNewRoute: typeof AdminSlabsNewRoute
   AdminSlabsIndexRoute: typeof AdminSlabsIndexRoute
 }
@@ -570,6 +590,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminRafflesRaffleIdRoute: AdminRafflesRaffleIdRoute,
   AdminRafflesNewRoute: AdminRafflesNewRoute,
   AdminSlabsSlabIdRoute: AdminSlabsSlabIdRoute,
+  AdminSlabsImportRoute: AdminSlabsImportRoute,
   AdminSlabsNewRoute: AdminSlabsNewRoute,
   AdminSlabsIndexRoute: AdminSlabsIndexRoute,
 }
