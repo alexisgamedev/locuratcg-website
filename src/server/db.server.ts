@@ -3,7 +3,6 @@ import { Db } from './sqlite.server'
 import { randomBytes } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
-import seedRaffles from './seed-raffles.json'
 
 // The points columns and tables (entry_cost_points, entry_goal, points_balance, monthly_points, points_spent,
 // point_transactions, winner_tier) are left over from the old points model and are no longer read.
@@ -112,22 +111,6 @@ function open() {
   fs.mkdirSync(path.dirname(file), { recursive: true })
   const db = new Db(file)
   db.exec(SCHEMA)
-
-  // First run: load the raffles that were on the original site.
-  const { n } = db.prepare('SELECT COUNT(*) AS n FROM raffles').get() as { n: number }
-  if (n === 0) {
-    const insert = db.prepare(`
-      INSERT INTO raffles (id, game, prize_name, kicker, prize_image, retail_value, entry_cost_points,
-        status, draws_at, entries_count, entry_goal, winner_name, winner_initials, winner_tier, draw_note,
-        created_date, updated_date)
-      VALUES (@id, @game, @prize_name, @kicker, @prize_image, @retail_value, @entry_cost_points,
-        @status, @draws_at, @entries_count, @entry_goal, @winner_name, @winner_initials, @winner_tier, @draw_note,
-        @created_date, @updated_date)`)
-    const ts = now()
-    db.transaction(() => {
-      for (const r of seedRaffles) insert.run({ ...r, entry_cost_points: 0, created_date: ts, updated_date: ts })
-    })()
-  }
   return db
 }
 

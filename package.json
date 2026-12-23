@@ -8,7 +8,8 @@
     "start": "node --disable-warning=ExperimentalWarning scripts/serve.mjs",
     "typecheck": "tsc --noEmit",
     "draw": "node scripts/draw.mjs",
-    "grant": "node scripts/grant.mjs"
+    "grant": "node scripts/grant.mjs",
+    "remove-samples": "node scripts/remove-samples.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.107.1",
