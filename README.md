@@ -87,7 +87,7 @@ src/
   server/auth.server.ts   password hashing + session cookies
   server/culqi.server.ts  charges the card token with your secret key
   styles.css              theme colours, fonts, holo/foil effects
-scripts/                  draw, grant and remove-samples CLI tools
+scripts/                  draw + grant CLI tools
 ```
 
 ## Not done yet
