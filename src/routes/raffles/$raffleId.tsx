@@ -14,7 +14,7 @@ import { getMyClub, getRaffle } from '@/server/functions'
 export const Route = createFileRoute('/raffles/$raffleId')({
   loader: ({ params }) => getRaffle({ data: { id: params.raffleId } }),
   head: ({ loaderData }) => ({
-    meta: [{ title: loaderData ? `${loaderData.prize_name} — Locura TCG` : 'Sorteo — Locura TCG' }],
+    meta: [{ title: loaderData ? `${loaderData.prize_name} — Qolqa TCG` : 'Sorteo — Qolqa TCG' }],
   }),
   component: RafflePage,
 })

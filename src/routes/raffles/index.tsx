@@ -9,7 +9,7 @@ import { listRaffles } from '@/server/functions'
 export const Route = createFileRoute('/raffles/')({
   head: () => ({
     meta: [
-      { title: 'Sorteos activos — Locura TCG' },
+      { title: 'Sorteos activos — Qolqa TCG' },
       {
         name: 'description',
         content:

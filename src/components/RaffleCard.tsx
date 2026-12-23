@@ -18,7 +18,7 @@ export function RaffleCard({ raffle }: { raffle: Raffle }) {
     <Link
       to="/raffles/$raffleId"
       params={{ raffleId: raffle.id }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:-translate-y-1 hover:border-primary/40 hover:glow-ion"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:-translate-y-1 hover:border-primary/40 hover:glow-gold"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
         <PrizeImage
@@ -30,7 +30,7 @@ export function RaffleCard({ raffle }: { raffle: Raffle }) {
           <span className="rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white backdrop-blur">
             {GAME_LABELS[raffle.game] || raffle.game}
           </span>
-          <span className="rounded-full bg-gold/15 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-gold ring-1 ring-gold/40">
+          <span className="rounded-full bg-black/60 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-gold ring-1 ring-gold/40 backdrop-blur">
             {formatSoles(raffle.retail_value)}
           </span>
         </div>

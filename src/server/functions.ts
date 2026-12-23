@@ -187,7 +187,7 @@ export const startCheckout = createServerFn({ method: 'POST' }).handler(async ()
     configured: true as const,
     publicKey: process.env.CULQI_PUBLIC_KEY as string,
     amountCents: PLAN.pricePen * 100,
-    title: 'Locura TCG',
+    title: 'Qolqa TCG',
     description: `${PLAN.name} — 1 mes`,
   }
 })

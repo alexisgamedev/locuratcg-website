@@ -7,7 +7,7 @@ import { PLAN, PLAN_DISCOUNTED } from '@/lib/plan'
 export const Route = createFileRoute('/rules')({
   head: () => ({
     meta: [
-      { title: 'Cómo funciona — Locura TCG' },
+      { title: 'Cómo funciona — Qolqa TCG' },
       {
         name: 'description',
         content: 'Cómo funciona la membresía, quiénes participan en cada sorteo, cuándo se sortean los premios y cómo se elige a los ganadores.',
@@ -36,14 +36,14 @@ const RULES = [
   {
     icon: ShieldCheck,
     title: 'Transparencia y requisitos',
-    body: 'Los miembros deben ser mayores de 18 años. Una membresía por persona. Los trabajadores y proveedores de Locura TCG no pueden participar. Si no podemos enviar un premio a tu dirección, te ofreceremos un crédito en tienda por el mismo valor.',
+    body: 'Los miembros deben ser mayores de 18 años. Una membresía por persona. Los trabajadores y proveedores de Qolqa TCG no pueden participar. Si no podemos enviar un premio a tu dirección, te ofreceremos un crédito en tienda por el mismo valor.',
   },
 ]
 
 function RulesPage() {
   return (
     <SiteLayout>
-      <PageHero eyebrow="Las reglas de la casa" title="Así funciona" highlight="Locura TCG.">
+      <PageHero eyebrow="Las reglas de la casa" title="Así funciona" highlight="Qolqa TCG.">
         <p className="mt-5 max-w-xl text-muted-foreground">
           Una sola membresía, la misma probabilidad para todos y un sorteo publicado para cada premio.
         </p>

@@ -64,7 +64,7 @@ export function FeaturedRaffle({ raffle }: { raffle: Raffle | null }) {
 
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-      <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-primary/20 via-transparent to-holo/20 blur-2xl" />
+      <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-primary/20 via-transparent to-stone/20 blur-2xl" />
       <Link
         to="/raffles/$raffleId"
         params={{ raffleId: raffle.id }}
@@ -113,7 +113,7 @@ export function FeaturedRaffle({ raffle }: { raffle: Raffle | null }) {
               <Users className="h-3.5 w-3.5 shrink-0 text-primary" />
               {participantsLabel(raffle.entries_count)}
             </span>
-            <span className="glow-ion inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform group-hover:-translate-y-0.5">
+            <span className="glow-gold inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform group-hover:-translate-y-0.5">
               Ver sorteo
               <ArrowRight className="h-4 w-4" />
             </span>

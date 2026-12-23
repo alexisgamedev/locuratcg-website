@@ -18,7 +18,7 @@ module.exports = {
         border: c('border'),
         input: c('input'),
         ring: c('ring'),
-        holo: c('holo'),
+        stone: c('stone'),
         gold: c('gold'),
       },
       borderRadius: {

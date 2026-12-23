@@ -51,7 +51,7 @@ export function SiteHeader() {
               </button>
               <Link
                 to="/dashboard"
-                className="glow-ion rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+                className="glow-gold rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
               >
                 Mi cuenta
               </Link>
@@ -63,7 +63,7 @@ export function SiteHeader() {
               </Link>
               <Link
                 to="/membership"
-                className="glow-ion rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+                className="glow-gold rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
               >
                 Únete al club
               </Link>

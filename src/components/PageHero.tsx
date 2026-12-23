@@ -23,7 +23,7 @@ export function PageHero({
       <div className="relative mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-20">
         <p className="serial">{eyebrow}</p>
         <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.02] text-foreground sm:text-5xl">
-          {title} <span className="text-holo">{highlight}</span>
+          {title} <span className="text-gilded">{highlight}</span>
         </h1>
         {children}
       </div>

@@ -10,7 +10,7 @@ export const Route = createFileRoute('/admin')({
     if (!user) throw redirect({ to: '/login', search: { returnTo: location.href } })
     return { user }
   },
-  head: () => ({ meta: [{ title: 'Admin — Locura TCG' }, { name: 'robots', content: 'noindex' }] }),
+  head: () => ({ meta: [{ title: 'Admin — Qolqa TCG' }, { name: 'robots', content: 'noindex' }] }),
   component: AdminLayout,
 })
 

@@ -1,8 +1,10 @@
-# Locura TCG
+# Qolqa TCG
 
 A membership club for TCG collectors: members pay one monthly subscription (in PEN, via Culqi) and are automatically entered in every Pokémon and One Piece prize raffle while it is active. There are no points or tickets.
 
 Rebuilt from the Base44 app at neon-lucky-vault-draw.base44.app as a standalone project. It uses the same framework the Base44 app used (TanStack Start + React + Tailwind), but has its own database and login, so it no longer depends on Base44.
+
+The name comes from the Quechua word *qolqa*, vault. The project was previously called Locura TCG, and Pull Club before that; the repository and the `pullclub.db` database file keep their old names.
 
 ## Where we are
 
@@ -86,7 +88,7 @@ src/
   server/db.server.ts     SQLite schema + first-run seed
   server/auth.server.ts   password hashing + session cookies
   server/culqi.server.ts  charges the card token with your secret key
-  styles.css              theme colours, fonts, holo/foil effects
+  styles.css              theme colours, fonts, gold/foil effects
 scripts/                  draw + grant CLI tools
 ```
 

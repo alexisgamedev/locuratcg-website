@@ -195,7 +195,7 @@ export function RaffleForm({ raffle, onSaved }: { raffle?: Raffle; onSaved?: () 
         <button
           type="submit"
           disabled={busy}
-          className="glow-ion rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+          className="glow-gold rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-50"
         >
           {save.isPending ? 'Guardando…' : isLive ? 'Guardar cambios' : 'Publicar'}
         </button>

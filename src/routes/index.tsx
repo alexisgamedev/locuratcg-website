@@ -14,7 +14,7 @@ import { listRaffles } from '@/server/functions'
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: 'Locura TCG — Sorteos de premios TCG para coleccionistas de Pokémon y One Piece' },
+      { title: 'Qolqa TCG — Sorteos de premios TCG para coleccionistas de Pokémon y One Piece' },
       {
         name: 'description',
         content:
@@ -31,7 +31,7 @@ function Hero({ stats, featured }: { stats: { label: string; value: string }[]; 
     <section className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 halo-grid opacity-70" />
       <div className="pointer-events-none absolute -left-40 top-0 h-[420px] w-[420px] rounded-full bg-primary/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-32 top-40 h-[380px] w-[380px] rounded-full bg-holo/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-32 top-40 h-[380px] w-[380px] rounded-full bg-stone/10 blur-[120px]" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-16 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8 lg:pb-24 lg:pt-24">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
@@ -41,7 +41,7 @@ function Hero({ stats, featured }: { stats: { label: string; value: string }[]; 
           <h1 className="mt-6 font-display text-[2.6rem] leading-[0.98] tracking-tight text-foreground sm:text-6xl lg:text-[4.4rem]">
             Quédate con las cartas
             <br />
-            que tanto <span className="text-holo">buscas.</span>
+            que tanto <span className="text-gilded">buscas.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Una sola membresía te mete a todos los sorteos de Pokémon y One Piece. No hay nada que comprar
@@ -50,7 +50,7 @@ function Hero({ stats, featured }: { stats: { label: string; value: string }[]; 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
               to="/membership"
-              className="glow-ion inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+              className="glow-gold inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
             >
               Empieza tu membresía
               <ArrowRight className="h-4 w-4" />
@@ -156,7 +156,7 @@ function Plan() {
           action={
             <Link
               to="/membership"
-              className="glow-ion relative mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+              className="glow-gold relative mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
             >
               Empieza tu membresía
               <ArrowRight className="h-4 w-4" />
@@ -193,12 +193,12 @@ function HallOfFame({ winners }: { winners: Raffle[] }) {
             {shown.map((w) => (
               <div key={w.id} className="rounded-2xl border border-border bg-background/60 p-5">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-primary/25 to-holo/25 font-mono text-xs font-bold text-foreground ring-1 ring-border">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-primary/25 to-stone/25 font-mono text-xs font-bold text-foreground ring-1 ring-border">
                     {(w.winner_initials || 'LT').slice(0, 2)}
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-foreground">{w.winner_name || 'Miembro'}</p>
-                    <p className="serial mt-1">Miembro de Locura TCG</p>
+                    <p className="serial mt-1">Miembro de Qolqa TCG</p>
                   </div>
                   <Trophy className="ml-auto h-4 w-4 text-gold" />
                 </div>

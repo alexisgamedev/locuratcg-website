@@ -8,7 +8,7 @@ import { login } from '@/server/functions'
 
 export const Route = createFileRoute('/login')({
   validateSearch: (s: Record<string, unknown>): { returnTo?: string } => ({ returnTo: typeof s.returnTo === 'string' ? s.returnTo : undefined }),
-  head: () => ({ meta: [{ title: 'Iniciar sesión — Locura TCG' }] }),
+  head: () => ({ meta: [{ title: 'Iniciar sesión — Qolqa TCG' }] }),
   component: LoginPage,
 })
 
