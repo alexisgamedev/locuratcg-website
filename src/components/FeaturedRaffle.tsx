@@ -63,7 +63,7 @@ export function FeaturedRaffle({ raffle }: { raffle: Raffle | null }) {
     : null
 
   return (
-    <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+    <div className="relative mx-auto w-full max-w-md">
       <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-primary/20 via-transparent to-stone/20 blur-2xl" />
       <Link
         to="/raffles/$raffleId"
@@ -74,7 +74,7 @@ export function FeaturedRaffle({ raffle }: { raffle: Raffle | null }) {
           <PrizeImage
             src={raffle.prize_image}
             alt={raffle.prize_name}
-            className="aspect-[4/3] w-full transition-transform duration-700 group-hover:scale-105"
+            className="aspect-square w-full transition-transform duration-700 group-hover:scale-105"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
           <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3">

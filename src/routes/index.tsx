@@ -7,9 +7,11 @@ import { FeaturedRaffle, pickFeaturedRaffle } from '@/components/FeaturedRaffle'
 import { RaffleCard } from '@/components/RaffleCard'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
-import type { Raffle } from '@/lib/types'
+import { SlabCard } from '@/components/SlabCard'
+import type { Raffle, Slab } from '@/lib/types'
 import { formatSoles } from '@/lib/utils'
 import { listRaffles } from '@/server/functions'
+import { listSlabs } from '@/server/store-functions'
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -22,7 +24,10 @@ export const Route = createFileRoute('/')({
       },
     ],
   }),
-  loader: () => listRaffles(),
+  loader: async () => {
+    const [raffles, slabs] = await Promise.all([listRaffles(), listSlabs()])
+    return { raffles, slabs: slabs.filter((s) => s.status === 'available').slice(0, 4) }
+  },
   component: HomePage,
 })
 
@@ -81,74 +86,85 @@ function Hero({ stats, featured }: { stats: { label: string; value: string }[]; 
 
 const STEPS = [
   {
-    n: '01',
     icon: Sparkles,
     title: 'Hazte miembro',
     body: 'Un solo plan mensual, sin letra chica. Activas tu membresía y listo.',
   },
   {
-    n: '02',
     icon: Users,
     title: 'Ya estás participando',
     body: 'Entras automáticamente a todos los sorteos activos, sin comprar boletos ni hacer nada más.',
   },
   {
-    n: '03',
     icon: CalendarClock,
     title: 'Cada semana, un sorteo',
     body: 'Cada premio tiene su fecha. A esa hora se elige a un miembro al azar, todos con la misma probabilidad.',
   },
 ]
 
-function HowItWorks() {
+function Store({ slabs }: { slabs: Slab[] }) {
   return (
-    <section id="how-it-works" className="border-y border-border/70 bg-card/30">
+    <section className="border-y border-border/70 bg-card/30">
       <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
-        <div className="max-w-2xl">
-          <p className="serial">Cómo funciona el club</p>
-          <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
-            Tres pasos. Lo demás es pura suerte.
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            Tu membresía es tu entrada: mientras esté activa, participas en todo lo que esté en juego.
-          </p>
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="serial">Tienda</p>
+            <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
+              Cartas PSA 10, listas para tu colección.
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              Cada carta es una pieza única, con un certificado que puedes verificar en la web de PSA. No necesitas ser
+              miembro para comprar.
+            </p>
+          </div>
+          <Link
+            to="/store"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-border bg-card/60 px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-card"
+          >
+            Ver la tienda
+            <ArrowRight className="h-4 w-4 text-primary" />
+          </Link>
         </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {STEPS.map((s) => (
-            <div
-              key={s.n}
-              className="foil-swipe group relative overflow-hidden rounded-2xl border border-border bg-background/60 p-7"
-            >
-              <div className="flex items-center justify-between">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary/10 ring-1 ring-primary/25">
-                  <s.icon className="h-5 w-5 text-primary" />
-                </span>
-                <span className="font-mono text-xs tracking-[0.24em] text-muted-foreground">{s.n}</span>
-              </div>
-              <h3 className="mt-6 font-heading text-lg font-semibold text-foreground">{s.title}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-            </div>
-          ))}
-        </div>
+        {slabs.length === 0 ? (
+          <div className="mt-10 rounded-2xl border border-dashed border-border p-14 text-center">
+            <p className="font-heading text-lg text-foreground">Estamos preparando nuevas cartas.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Vuelve pronto para ver las novedades.</p>
+          </div>
+        ) : (
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {slabs.map((s) => (
+              <SlabCard key={s.id} slab={s} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )
 }
 
-function Plan() {
+function Membership() {
   return (
     <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
-      <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="grid items-center gap-12 lg:grid-cols-2">
         <div className="max-w-xl">
           <p className="serial">Membresía</p>
           <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
             Un plan. Todos los sorteos.
           </h2>
-          <p className="mt-4 text-muted-foreground">
-            Todos los miembros tienen la misma probabilidad en cada sorteo.
-            Cancela cuando quieras.
-          </p>
-          <Link to="/rules" className="serial mt-6 inline-block transition-colors hover:text-primary">
+          <ol className="mt-8 space-y-7">
+            {STEPS.map((s) => (
+              <li key={s.title} className="flex gap-5">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/10 ring-1 ring-primary/25">
+                  <s.icon className="h-5 w-5 text-primary" />
+                </span>
+                <div>
+                  <h3 className="font-heading text-lg font-semibold text-foreground">{s.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <Link to="/rules" className="serial mt-8 inline-block transition-colors hover:text-primary">
             Lee cómo funcionan los sorteos →
           </Link>
         </div>
@@ -257,7 +273,7 @@ function Faq() {
 }
 
 function HomePage() {
-  const raffles = Route.useLoaderData()
+  const { raffles, slabs } = Route.useLoaderData()
   const [game, setGame] = useState<GameFilterId>('all')
 
   const live = raffles.filter((r) => r.status === 'live')
@@ -300,8 +316,8 @@ function HomePage() {
           )}
         </section>
 
-        <HowItWorks />
-        <Plan />
+        <Store slabs={slabs} />
+        <Membership />
         <HallOfFame winners={drawn} />
         <Faq />
       </main>
