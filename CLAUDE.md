@@ -1,0 +1,44 @@
+# Locura TCG
+
+Membership club for Pokémon and One Piece card collectors in Peru. Members pay one monthly subscription and are automatically entered in every live raffle. Current status, launch to-dos and the file map are in `README.md`; update its "Where we are" section when a change makes it out of date.
+
+## Commands
+
+- `npm run dev`: dev server on port 3000
+- `npm run typecheck` and `npm run build`: run both before opening a PR; there are no automated tests or linter
+- `npm run grant -- <email> [days]`: give an account a membership without paying
+- `npm run draw [-- <raffleId>]`: draw due raffles, or one right now
+
+Needs Node 22 (uses the built-in `node:sqlite`). To test without touching local data, set `DATABASE_PATH` to a throwaway file.
+
+## Git workflow
+
+- Branch from the latest `main`, with an English name that describes the work (`feature/…`, `fix/…`, `docs/…`).
+- PRs target `main`, not `develop` (no longer used).
+- Branches are deleted once their PR is closed. Start new work on a new branch.
+
+## Product rules
+
+- **One plan, no points, no tickets, no tiers.** Don't bring these back in code or copy. Price, discount and period live in `src/lib/plan.ts`; never hard-code them.
+- **Who is in a raffle:** anyone whose `current_period_end` is in the future, including members who canceled. Don't check `status` for this; use `isMembershipActive()` or `activeMembers()`.
+- **Equal odds:** each member counts once per raffle.
+- While a raffle is live, `entries_count` is computed from active members. At the draw, the participants are saved to `entries` and the count is fixed.
+- The hero shows the live raffle with the highest `retail_value` (`pickFeaturedRaffle`).
+- Nothing renews automatically. Paying early adds 30 days to the current period.
+
+## Conventions
+
+- Site text and user-facing errors are in Peruvian Spanish (informal "tú"). Code, comments, commits, PRs and docs are in English.
+- Money is in soles: use `formatSoles()` from `src/lib/utils.ts`. Culqi amounts are in céntimos (soles × 100).
+- Show dates in Lima time (`timeZone: 'America/Lima'`); store them as ISO UTC strings.
+- Style with the Tailwind theme colours (`primary`, `holo`, `gold`, `card`…) and the helper classes in `src/styles.css` (`serial`, `text-holo`, `glow-ion`).
+
+## Architecture notes
+
+- TanStack Start + React + Tailwind 3, SQLite, deployed on Railway (`railway.json`; its health check loads `/rules`).
+- `*.server.ts` files are server-only. The client calls the server functions in `src/server/functions.ts` and `src/server/admin-functions.ts`; each one must check `requireUser()` or `requireAdmin()` itself.
+- `src/routeTree.gen.ts` is generated. Don't edit it.
+- Draw logic exists twice: `src/server/draw.server.ts` and `scripts/draw.mjs`. Change both together.
+- There is no scheduler: due raffles are drawn the next time someone loads raffle data (`drawDueRaffles`).
+- There is no migration system. The schema uses `CREATE TABLE IF NOT EXISTS`, so editing it does not change existing databases.
+- Columns left from the old points model (`entry_cost_points`, `monthly_points`, `points_spent`, `tickets`…) are unused, but older databases still require values for some of them. Keep writing the placeholder values in inserts.
