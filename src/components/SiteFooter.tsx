@@ -7,6 +7,7 @@ const COLUMNS = [
     links: [
       { to: '/membership', label: 'Membresía' },
       { to: '/raffles', label: 'Sorteos activos' },
+      { to: '/store', label: 'Tienda PSA 10' },
       { to: '/winners', label: 'Ganadores' },
     ],
   },
@@ -24,6 +25,7 @@ const COLUMNS = [
       { to: '/login', label: 'Iniciar sesión' },
       { to: '/register', label: 'Crear cuenta' },
       { to: '/dashboard', label: 'Mi cuenta' },
+      { to: '/orders', label: 'Mis pedidos' },
     ],
   },
 ] as const

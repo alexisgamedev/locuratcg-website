@@ -91,6 +91,52 @@ CREATE TABLE IF NOT EXISTS payments (
   status TEXT NOT NULL,
   created_date TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS slabs (
+  id TEXT PRIMARY KEY,
+  game TEXT NOT NULL,
+  card_name TEXT NOT NULL,
+  set_name TEXT,
+  card_number TEXT,
+  year INTEGER,
+  language TEXT,
+  cert_number TEXT NOT NULL UNIQUE,
+  price_pen INTEGER NOT NULL,
+  image_front TEXT,
+  image_back TEXT,
+  description TEXT,
+  status TEXT NOT NULL DEFAULT 'draft',
+  created_date TEXT NOT NULL,
+  updated_date TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id TEXT PRIMARY KEY,
+  code TEXT NOT NULL UNIQUE,
+  user_id TEXT NOT NULL REFERENCES users(id),
+  slab_id TEXT NOT NULL REFERENCES slabs(id),
+  slab_title TEXT NOT NULL,
+  cert_number TEXT NOT NULL,
+  slab_image TEXT,
+  price_pen INTEGER NOT NULL,
+  shipping_pen INTEGER NOT NULL,
+  total_pen INTEGER NOT NULL,
+  delivery TEXT NOT NULL,
+  recipient_name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  address TEXT,
+  payment_method TEXT NOT NULL,
+  status TEXT NOT NULL,
+  provider_charge_id TEXT,
+  delivery_note TEXT,
+  expires_at TEXT,
+  created_date TEXT NOT NULL,
+  updated_date TEXT NOT NULL
+);
+
+-- A slab can only ever have one order in progress or completed.
+CREATE UNIQUE INDEX IF NOT EXISTS one_open_order_per_slab ON orders (slab_id) WHERE status != 'canceled';
+CREATE INDEX IF NOT EXISTS orders_by_user ON orders (user_id, created_date);
 `
 
 export function newId() {

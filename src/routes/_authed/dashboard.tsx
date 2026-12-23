@@ -60,6 +60,11 @@ function DashboardPage() {
         >
           Ver la membresía
         </Link>
+        <p className="mt-5">
+          <Link to="/orders" className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+            Ver mis pedidos de la tienda
+          </Link>
+        </p>
       </div>
     )
   }
@@ -72,7 +77,12 @@ function DashboardPage() {
   return (
     <div className="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
       <p className="serial">Mi cuenta</p>
-      <h1 className="mt-3 font-display text-3xl text-foreground sm:text-4xl">¡Hola, {firstName}!</h1>
+      <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
+        <h1 className="font-display text-3xl text-foreground sm:text-4xl">¡Hola, {firstName}!</h1>
+        <Link to="/orders" className="serial transition-colors hover:text-primary">
+          Mis pedidos de la tienda →
+        </Link>
+      </div>
 
       <div className="mt-8 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-7">

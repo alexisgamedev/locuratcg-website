@@ -35,7 +35,7 @@ function AdminLayout() {
   return (
     <SiteLayout>
       <div className="border-b border-border/70 bg-card/40">
-        <div className="mx-auto flex max-w-7xl items-center gap-6 px-5 py-3 lg:px-8">
+        <div className="mx-auto no-scrollbar flex max-w-7xl items-center gap-6 overflow-x-auto whitespace-nowrap px-5 py-3 lg:px-8">
           <span className="serial text-primary">Admin</span>
           <Link
             to="/admin"
@@ -51,6 +51,20 @@ function AdminLayout() {
             activeProps={{ className: 'text-foreground' }}
           >
             Nuevo sorteo
+          </Link>
+          <Link
+            to="/admin/slabs"
+            className="text-sm text-muted-foreground hover:text-foreground"
+            activeProps={{ className: 'text-foreground' }}
+          >
+            Tienda
+          </Link>
+          <Link
+            to="/admin/orders"
+            className="text-sm text-muted-foreground hover:text-foreground"
+            activeProps={{ className: 'text-foreground' }}
+          >
+            Pedidos
           </Link>
         </div>
       </div>
