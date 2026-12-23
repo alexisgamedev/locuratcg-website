@@ -3,13 +3,17 @@ import { Link } from '@tanstack/react-router'
 import { Menu, X } from 'lucide-react'
 import { useAuth } from '@/lib/auth'
 import { Logo } from './Logo'
+import { NavMenu } from './NavMenu'
 
 const NAV = [
-  { to: '/raffles', label: 'Sorteos' },
   { to: '/store', label: 'Tienda' },
   { to: '/membership', label: 'Membresía' },
-  { to: '/winners', label: 'Ganadores' },
+] as const
+
+const RAFFLE_NAV = [
   { to: '/rules', label: 'Cómo funciona' },
+  { to: '/raffles', label: 'Próximos sorteos' },
+  { to: '/winners', label: 'Ganadores' },
 ] as const
 
 export function SiteHeader() {
@@ -22,7 +26,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
         <Logo />
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-5 md:flex lg:gap-8">
           {NAV.map((item) => (
             <Link
               key={item.to}
@@ -33,6 +37,7 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <NavMenu label="Sorteos" items={RAFFLE_NAV} />
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
@@ -90,6 +95,14 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
+            <p className="serial px-2 pt-4">Sorteos</p>
+            <div className="mb-3 ml-2 flex flex-col border-l border-border pl-3">
+              {RAFFLE_NAV.map((item) => (
+                <Link key={item.to} to={item.to} onClick={close} className="rounded-lg px-2 py-3 text-base text-foreground/90">
+                  {item.label}
+                </Link>
+              ))}
+            </div>
             {user?.is_admin && (
               <Link to="/admin" onClick={close} className="rounded-lg px-2 py-3 text-base text-primary">
                 Admin

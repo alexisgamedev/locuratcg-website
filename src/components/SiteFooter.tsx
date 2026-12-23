@@ -5,18 +5,16 @@ const COLUMNS = [
   {
     title: 'Club',
     links: [
-      { to: '/membership', label: 'Membresía' },
-      { to: '/raffles', label: 'Sorteos activos' },
       { to: '/store', label: 'Tienda PSA 10' },
-      { to: '/winners', label: 'Ganadores' },
+      { to: '/membership', label: 'Membresía' },
     ],
   },
   {
-    title: 'Infórmate',
+    title: 'Sorteos',
     links: [
       { to: '/rules', label: 'Cómo funciona' },
-      { to: '/rules', label: 'Reglas del club' },
-      { to: '/raffles', label: 'Archivo de premios' },
+      { to: '/raffles', label: 'Próximos sorteos' },
+      { to: '/winners', label: 'Ganadores' },
     ],
   },
   {

@@ -9,7 +9,7 @@ import { listRaffles } from '@/server/functions'
 export const Route = createFileRoute('/raffles/')({
   head: () => ({
     meta: [
-      { title: 'Sorteos activos — Qolqa TCG' },
+      { title: 'Próximos sorteos — Qolqa TCG' },
       {
         name: 'description',
         content:
@@ -29,7 +29,7 @@ function RafflesPage() {
 
   return (
     <SiteLayout>
-      <PageHero eyebrow="En juego" title="Sorteos abiertos," highlight="todos para los miembros.">
+      <PageHero eyebrow="Próximos sorteos" title="Sorteos abiertos," highlight="todos para los miembros.">
         <p className="mt-5 max-w-xl text-muted-foreground">
           {live.length === 1 ? 'Hay 1 premio activo' : `Hay ${live.length} premios activos`} ahora mismo. Si tu
           membresía está activa, ya participas en todos: no hay nada más que hacer.
