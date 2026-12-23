@@ -17,8 +17,7 @@ export function SlabCard({ slab }: { slab: Slab }) {
         <PrizeImage
           src={slab.image_front}
           alt={`${slab.card_name}, PSA 10`}
-          fit="contain"
-          className={`aspect-[3/4] w-full ${reserved ? 'opacity-50' : ''}`}
+          className={`aspect-square w-full ${reserved ? 'opacity-50' : ''}`}
         />
         <span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.14em] text-gold ring-1 ring-gold/40">
           PSA 10

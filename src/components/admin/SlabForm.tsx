@@ -54,21 +54,21 @@ export function SlabForm({ slab }: { slab?: Slab }) {
       <div className="grid grid-cols-2 gap-5 sm:max-w-md">
         <ImagePicker
           label="Foto frontal"
-          className="aspect-[3/4]"
+          className="aspect-square"
           value={form.image_front}
           onChange={(url) => setForm((f) => ({ ...f, image_front: url }))}
           onBusyChange={onBusyChange}
         />
         <ImagePicker
           label="Foto del reverso"
-          className="aspect-[3/4]"
+          className="aspect-square"
           value={form.image_back}
           onChange={(url) => setForm((f) => ({ ...f, image_back: url }))}
           onBusyChange={onBusyChange}
         />
       </div>
       <p className="text-xs text-muted-foreground">
-        Fotos verticales de la carta real, con la etiqueta de PSA visible. JPG, PNG o WebP, hasta 5 MB.
+        Fotos cuadradas (1:1) de la carta real, con la etiqueta de PSA visible. JPG, PNG o WebP, hasta 5 MB.
       </p>
 
       <Row label="Nombre de la carta" hint="Sin el grado: la tienda ya muestra PSA 10.">

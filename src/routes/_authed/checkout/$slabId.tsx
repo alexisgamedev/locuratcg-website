@@ -180,7 +180,7 @@ function CheckoutPage() {
 
         <aside className="h-fit rounded-2xl border border-border bg-card p-6 lg:sticky lg:top-24">
           <div className="flex gap-4">
-            <PrizeImage src={slab.image_front} alt={slab.card_name} fit="contain" className="h-28 w-20 shrink-0 rounded-lg" />
+            <PrizeImage src={slab.image_front} alt={slab.card_name} className="h-24 w-24 shrink-0 rounded-lg" />
             <div className="min-w-0">
               <p className="font-heading text-sm font-semibold leading-snug text-foreground">{slab.card_name}</p>
               <p className="mt-1 text-xs text-muted-foreground">PSA 10 · Cert. {slab.cert_number}</p>

@@ -157,7 +157,6 @@ function ImportSlabsPage() {
               key={photos.get(row.photoFront)?.url}
               src={photos.get(row.photoFront)?.url}
               alt={row.card_name}
-              fit="contain"
               className="h-40 w-40 shrink-0 rounded-lg"
             />
             <div className="min-w-0 flex-1">
