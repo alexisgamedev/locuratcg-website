@@ -14,7 +14,7 @@ _Last updated: 2026-12-23._
 
 | Area | State |
 | --- | --- |
-| Membership | One plan: S/ 30 a month at launch (regular price S/ 50). Each payment covers 30 days. |
+| Membership | One plan: S/ 30 a month at launch (regular price S/ 50). Each payment covers 30 days. Perks: every raffle, and 5% off slabs in the store. |
 | Raffles | Every active member is in every live raffle automatically, with equal odds. |
 | Home page | The hero features the live raffle with the highest prize value (ties: the one that draws first). Below the raffles come a store section (its photo, `public/store-slabs.webp`, is a placeholder) and the membership. |
 | Store | PSA 10 slabs only, at `/store`. Paid by card (Culqi) or by Yape/Plin arranged over WhatsApp. Flat-fee shipping or arranged pickup in Lima. |
@@ -60,6 +60,7 @@ Manage slabs at `/admin/slabs` and orders at `/admin/orders`.
 - Each slab is one physical card, identified by its PSA certificate number. The grade is always 10, so there is no field for it.
 - **Adding several at once:** `/admin/slabs/import` takes a `listings.json` and its photos, shows a preview, and saves them as drafts or puts them on sale. The `qolqa-slab-listings` Claude skill makes that file from slab photos; the format is read in `src/lib/slab-import.ts`.
 - Placing an order reserves the slab: 20 minutes for card payments, 24 hours for Yape/Plin. Unpaid orders are canceled after that and the slab goes back on sale the next time anyone loads the store.
+- **Member discount:** active members pay 5% less for the slab (not for shipping), rounded down to whole soles. It is applied when the order is placed. Change it in `src/lib/plan.ts`.
 - **Card:** a successful charge marks the order paid and the slab sold.
 - **Yape/Plin:** the customer gets a WhatsApp link with the order already written out. Once the money arrives, press **Confirmar pago** on the order.
 - **Verificando pago** means a card charge was sent but its result never came back. Look for the order code in the Culqi panel, then confirm or cancel the order.

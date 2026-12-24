@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { PLAN } from '@/lib/plan'
 import { Logo } from './Logo'
 
 const COLUMNS = [
@@ -37,7 +38,8 @@ export function SiteFooter() {
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
               Qolqa significa “bóveda” en quechua. Somos un club de membresía para coleccionistas de TCG. Con una sola membresía participas
-              automáticamente en todos los sorteos de Pokémon y One Piece.
+              automáticamente en todos los sorteos de Pokémon y One Piece y tienes {PLAN.storeDiscountPercent}% de descuento en la
+              tienda.
             </p>
           </div>
           {COLUMNS.map((col) => (

@@ -4,6 +4,7 @@ import { GameFilter, type GameFilterId } from '@/components/GameFilter'
 import { PageHero } from '@/components/PageHero'
 import { SiteLayout } from '@/components/SiteLayout'
 import { SlabCard } from '@/components/SlabCard'
+import { PLAN } from '@/lib/plan'
 import { listSlabs } from '@/server/store-functions'
 
 export const Route = createFileRoute('/store/')({
@@ -30,7 +31,8 @@ function StorePage() {
       <PageHero eyebrow="Tienda" title="Solo cartas" highlight="PSA 10.">
         <p className="mt-5 max-w-xl text-muted-foreground">
           Cada carta es una pieza única, graduada PSA 10 y con un número de certificado que puedes verificar en la web de
-          PSA antes de comprar. No necesitas ser miembro.
+          PSA antes de comprar. No necesitas ser miembro, pero los miembros tienen{' '}
+          {PLAN.storeDiscountPercent}% de descuento en todas las cartas.
         </p>
       </PageHero>
 

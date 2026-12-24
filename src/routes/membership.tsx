@@ -16,8 +16,7 @@ export const Route = createFileRoute('/membership')({
       { title: 'Membresía — Qolqa TCG' },
       {
         name: 'description',
-        content:
-          'Una sola membresía mensual. Mientras esté activa, participas automáticamente en todos los sorteos de Pokémon y One Piece.',
+        content: `Una sola membresía mensual. Mientras esté activa, participas automáticamente en todos los sorteos de Pokémon y One Piece y tienes ${PLAN.storeDiscountPercent}% de descuento en la tienda.`,
       },
     ],
   }),
@@ -64,17 +63,18 @@ function JoinButton() {
 const PROMISES = [
   'Participas en todos los sorteos activos',
   'La misma probabilidad para cada miembro',
-  'Sorteo público para cada premio',
+  `${PLAN.storeDiscountPercent}% de descuento en todos los slabs de la tienda`,
   'Cancela desde tu cuenta cuando quieras',
 ]
 
 function MembershipPage() {
   return (
     <SiteLayout>
-      <PageHero eyebrow="Membresía" title="Una membresía." highlight="Todos los sorteos." glow>
+      <PageHero eyebrow="Membresía" title="Una membresía." highlight="Sorteos y descuentos." glow>
         <p className="mt-5 max-w-xl text-muted-foreground">
           Un solo plan. Mientras tu membresía esté activa, participas automáticamente
-          en todos los sorteos, con la misma probabilidad que cualquier otro miembro.
+          en todos los sorteos, con la misma probabilidad que cualquier otro miembro, y tienes{' '}
+          {PLAN.storeDiscountPercent}% de descuento en todos los slabs de la tienda.
         </p>
         <div className="mt-6 inline-flex items-start gap-2.5 rounded-xl border border-border bg-card/60 px-4 py-3">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />

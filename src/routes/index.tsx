@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight, CalendarClock, Plus, Sparkles, Ticket, Trophy, Users } from 'lucide-react'
+import { ArrowRight, CalendarClock, Plus, ShoppingBag, Sparkles, Tag, Ticket, Trophy, Users } from 'lucide-react'
 import { GameFilter, type GameFilterId } from '@/components/GameFilter'
 import { PlanCard } from '@/components/PlanCard'
 import { FeaturedRaffle, pickFeaturedRaffle } from '@/components/FeaturedRaffle'
 import { RaffleCard } from '@/components/RaffleCard'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
+import { PLAN } from '@/lib/plan'
 import type { Raffle } from '@/lib/types'
 import { formatSoles } from '@/lib/utils'
 import { listRaffles } from '@/server/functions'
@@ -95,6 +96,11 @@ const STEPS = [
     title: 'Cada semana, un sorteo',
     body: 'Cada premio tiene su fecha. A esa hora se elige a un miembro al azar, todos con la misma probabilidad.',
   },
+  {
+    icon: Tag,
+    title: 'Ahorras en la tienda',
+    body: `Mientras tu membresía esté activa, tienes ${PLAN.storeDiscountPercent}% de descuento en todos los slabs PSA 10.`,
+  },
 ]
 
 function Store() {
@@ -116,14 +122,16 @@ function Store() {
           </h2>
           <p className="mt-4 text-muted-foreground">
             Vendemos cartas de Pokémon y One Piece graduadas PSA 10. Cada slab es una pieza única, con un certificado que
-            puedes verificar en la web de PSA. No necesitas ser miembro para comprar.
+            puedes verificar en la web de PSA. No necesitas ser miembro para comprar, pero los miembros tienen{' '}
+            {PLAN.storeDiscountPercent}% de descuento.
           </p>
           <Link
             to="/store"
-            className="mt-8 inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/60 px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-card"
+            className="glow-gold group mt-8 inline-flex w-full items-center justify-center gap-3 rounded-full bg-primary px-9 py-4 text-base font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 sm:w-auto"
           >
+            <ShoppingBag className="h-5 w-5" />
             Ver la tienda
-            <ArrowRight className="h-4 w-4 text-primary" />
+            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
       </div>
@@ -138,7 +146,7 @@ function Membership() {
         <div className="max-w-xl">
           <p className="serial">Membresía</p>
           <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
-            Un plan. Todos los sorteos.
+            Un plan. Sorteos y descuentos.
           </h2>
           <ol className="mt-8 space-y-7">
             {STEPS.map((s) => (
@@ -237,7 +245,7 @@ const FAQ = [
   },
   {
     q: '¿Puedo cancelar mi membresía?',
-    a: 'Sí, cuando quieras desde tu cuenta. Sigues participando en los sorteos hasta el final del periodo que ya pagaste.',
+    a: 'Sí, cuando quieras desde tu cuenta. Sigues participando en los sorteos y con tu descuento en la tienda hasta el final del periodo que ya pagaste.',
   },
 ]
 

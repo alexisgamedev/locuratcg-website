@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, MapPin, ShieldCheck, Truck } from 
 import { PrizeImage } from '@/components/PrizeImage'
 import { SiteLayout } from '@/components/SiteLayout'
 import { GAME_LABELS } from '@/lib/games'
+import { memberPrice, PLAN } from '@/lib/plan'
 import { DELIVERY_METHODS, deliveryFee, psaCertUrl, slabDetails } from '@/lib/store'
 import { cn, formatSoles } from '@/lib/utils'
 import { getSlab, getStoreConfig } from '@/server/store-functions'
@@ -93,7 +94,30 @@ function SlabPage() {
             <p className="serial">{GAME_LABELS[slab.game] || slab.game} · PSA 10 Gem Mint</p>
             <h1 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">{slab.card_name}</h1>
             <p className="mt-2 text-muted-foreground">{slabDetails(slab)}</p>
-            <p className="mt-6 font-display text-4xl text-foreground">{formatSoles(slab.price_pen)}</p>
+            {config.isMember ? (
+              <>
+                <p className="mt-6 flex flex-wrap items-baseline gap-x-3">
+                  <span className="font-display text-4xl text-foreground">{formatSoles(memberPrice(slab.price_pen))}</span>
+                  <span className="text-lg text-muted-foreground line-through decoration-stone/70">
+                    <span className="sr-only">Precio regular: </span>
+                    {formatSoles(slab.price_pen)}
+                  </span>
+                </p>
+                <p className="mt-2 text-sm text-primary">
+                  Precio de miembro: {PLAN.storeDiscountPercent}% de descuento
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-6 font-display text-4xl text-foreground">{formatSoles(slab.price_pen)}</p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {formatSoles(memberPrice(slab.price_pen))} para miembros.{' '}
+                  <Link to="/membership" className="text-primary underline-offset-4 hover:underline">
+                    Ver la membresía
+                  </Link>
+                </p>
+              </>
+            )}
 
             {slab.status === 'available' && canPay ? (
               <Link
