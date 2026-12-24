@@ -73,8 +73,8 @@ export function RaffleForm({ raffle, onSaved }: { raffle?: Raffle; onSaved?: () 
       <div className="grid gap-6 sm:grid-cols-[180px_1fr]">
         <ImagePicker
           label="Imagen del premio"
-          hint="JPG, PNG o WebP, hasta 5 MB. En formato 4:3 se ve mejor."
-          className="aspect-[4/3]"
+          hint="JPG, PNG o WebP, hasta 5 MB. En formato cuadrado (1:1) se ve mejor."
+          className="aspect-square"
           value={form.prize_image}
           onChange={(url) => setForm((f) => ({ ...f, prize_image: url }))}
           onBusyChange={setUploading}

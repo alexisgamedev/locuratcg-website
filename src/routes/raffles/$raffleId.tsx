@@ -148,10 +148,10 @@ function RafflePage() {
           <ArrowLeft className="h-3.5 w-3.5" /> Todos los sorteos
         </Link>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="mt-8 grid gap-10 lg:grid-cols-2">
           <div>
             <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-3">
-              <PrizeImage src={raffle.prize_image} alt={raffle.prize_name} className="aspect-[4/3] w-full rounded-xl" />
+              <PrizeImage src={raffle.prize_image} alt={raffle.prize_name} fit="natural" className="w-full rounded-xl" />
               <span className="absolute left-6 top-6 rounded-full border border-white/15 bg-black/60 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white backdrop-blur">
                 {GAME_LABELS[raffle.game] || raffle.game}
               </span>

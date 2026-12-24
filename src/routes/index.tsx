@@ -81,74 +81,79 @@ function Hero({ stats, featured }: { stats: { label: string; value: string }[]; 
 
 const STEPS = [
   {
-    n: '01',
     icon: Sparkles,
     title: 'Hazte miembro',
     body: 'Un solo plan mensual, sin letra chica. Activas tu membresía y listo.',
   },
   {
-    n: '02',
     icon: Users,
     title: 'Ya estás participando',
     body: 'Entras automáticamente a todos los sorteos activos, sin comprar boletos ni hacer nada más.',
   },
   {
-    n: '03',
     icon: CalendarClock,
     title: 'Cada semana, un sorteo',
     body: 'Cada premio tiene su fecha. A esa hora se elige a un miembro al azar, todos con la misma probabilidad.',
   },
 ]
 
-function HowItWorks() {
+function Store() {
   return (
-    <section id="how-it-works" className="border-y border-border/70 bg-card/30">
-      <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
-        <div className="max-w-2xl">
-          <p className="serial">Cómo funciona el club</p>
+    <section className="border-y border-border/70 bg-card/30">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-24">
+        <img
+          src="/store-slabs.webp"
+          alt="Cartas de Pokémon y One Piece en slabs de PSA, abiertas en abanico"
+          width={1400}
+          height={1050}
+          loading="lazy"
+          className="h-auto w-full rounded-2xl border border-border"
+        />
+        <div className="max-w-xl">
+          <p className="serial">Tienda</p>
           <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
-            Tres pasos. Lo demás es pura suerte.
+            Slabs PSA 10, listos para tu colección.
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Tu membresía es tu entrada: mientras esté activa, participas en todo lo que esté en juego.
+            Vendemos cartas de Pokémon y One Piece graduadas PSA 10. Cada slab es una pieza única, con un certificado que
+            puedes verificar en la web de PSA. No necesitas ser miembro para comprar.
           </p>
-        </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {STEPS.map((s) => (
-            <div
-              key={s.n}
-              className="foil-swipe group relative overflow-hidden rounded-2xl border border-border bg-background/60 p-7"
-            >
-              <div className="flex items-center justify-between">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary/10 ring-1 ring-primary/25">
-                  <s.icon className="h-5 w-5 text-primary" />
-                </span>
-                <span className="font-mono text-xs tracking-[0.24em] text-muted-foreground">{s.n}</span>
-              </div>
-              <h3 className="mt-6 font-heading text-lg font-semibold text-foreground">{s.title}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-            </div>
-          ))}
+          <Link
+            to="/store"
+            className="mt-8 inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/60 px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-card"
+          >
+            Ver la tienda
+            <ArrowRight className="h-4 w-4 text-primary" />
+          </Link>
         </div>
       </div>
     </section>
   )
 }
 
-function Plan() {
+function Membership() {
   return (
     <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
-      <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="grid items-center gap-12 lg:grid-cols-2">
         <div className="max-w-xl">
           <p className="serial">Membresía</p>
           <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
             Un plan. Todos los sorteos.
           </h2>
-          <p className="mt-4 text-muted-foreground">
-            Todos los miembros tienen la misma probabilidad en cada sorteo.
-            Cancela cuando quieras.
-          </p>
-          <Link to="/rules" className="serial mt-6 inline-block transition-colors hover:text-primary">
+          <ol className="mt-8 space-y-7">
+            {STEPS.map((s) => (
+              <li key={s.title} className="flex gap-5">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/10 ring-1 ring-primary/25">
+                  <s.icon className="h-5 w-5 text-primary" />
+                </span>
+                <div>
+                  <h3 className="font-heading text-lg font-semibold text-foreground">{s.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <Link to="/rules" className="serial mt-8 inline-block transition-colors hover:text-primary">
             Lee cómo funcionan los sorteos →
           </Link>
         </div>
@@ -300,8 +305,8 @@ function HomePage() {
           )}
         </section>
 
-        <HowItWorks />
-        <Plan />
+        <Store />
+        <Membership />
         <HallOfFame winners={drawn} />
         <Faq />
       </main>

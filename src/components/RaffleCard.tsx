@@ -20,7 +20,7 @@ export function RaffleCard({ raffle }: { raffle: Raffle }) {
       params={{ raffleId: raffle.id }}
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:-translate-y-1 hover:border-primary/40 hover:glow-gold"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
+      <div className="relative aspect-square overflow-hidden bg-secondary">
         <PrizeImage
           src={raffle.prize_image}
           alt={raffle.prize_name}

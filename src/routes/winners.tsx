@@ -39,7 +39,7 @@ function WinnersPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {drawn.map((r) => (
               <div key={r.id} className="overflow-hidden rounded-2xl border border-border bg-card">
-                <PrizeImage src={r.prize_image} alt={r.prize_name} className="aspect-[16/10] w-full" />
+                <PrizeImage src={r.prize_image} alt={r.prize_name} className="aspect-square w-full" />
                 <div className="p-5">
                   <div className="flex items-center justify-between">
                     <span className="serial">{GAME_LABELS[r.game] || r.game}</span>
