@@ -1,6 +1,7 @@
 import { randomInt } from 'node:crypto'
 import { ChargeUnknownError, createCharge, culqiConfigured } from './culqi.server'
 import { db, newId, now } from './db.server'
+import { isMembershipActive, memberPrice } from '@/lib/plan'
 import { deliveryFee, STORE } from '@/lib/store'
 import { formatSoles } from '@/lib/utils'
 import type { Order, OrderInput, PaymentMethod, Slab, SlabStatus, User } from '@/lib/types'
@@ -20,6 +21,13 @@ export function shopWhatsapp() {
 
 export function getOrder(id: string) {
   return db.prepare('SELECT * FROM orders WHERE id = ?').get<Order>(id)
+}
+
+/** Whether this user pays the member price in the store. */
+export function hasActiveMembership(userId: string) {
+  return isMembershipActive(
+    db.prepare('SELECT current_period_end FROM memberships WHERE user_id = ?').get<{ current_period_end: string | null }>(userId),
+  )
 }
 
 function getOwnOrder(id: string, userId: string) {
@@ -72,7 +80,8 @@ export function createOrder(user: User, input: OrderInput) {
   return db.transaction(() => {
     const slab = db.prepare('SELECT * FROM slabs WHERE id = ?').get<Slab>(input.slabId)
     if (!slab || slab.status !== 'available') throw new Error('Esta carta ya no está disponible.')
-    const total = slab.price_pen + shipping
+    const price = hasActiveMembership(user.id) ? memberPrice(slab.price_pen) : slab.price_pen
+    const total = price + shipping
     if (total !== input.expectedTotal) {
       throw new Error(`El precio cambió: el total ahora es ${formatSoles(total)}. Actualiza la página para continuar.`)
     }
@@ -91,7 +100,7 @@ export function createOrder(user: User, input: OrderInput) {
          total_pen, delivery, recipient_name, phone, address, payment_method, status, expires_at, created_date, updated_date)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)`,
     ).run(
-      id, newCode(), user.id, slab.id, slab.card_name, slab.cert_number, slab.image_front, slab.price_pen, shipping,
+      id, newCode(), user.id, slab.id, slab.card_name, slab.cert_number, slab.image_front, price, shipping,
       total, input.delivery, input.recipientName, input.phone, input.delivery === 'pickup' ? null : input.address,
       input.paymentMethod, inMinutes(ts, hold), ts, ts,
     )

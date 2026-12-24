@@ -4,6 +4,7 @@ import { useMutation } from '@tanstack/react-query'
 import { CreditCard, MessageCircle } from 'lucide-react'
 import { Field, FormError } from '@/components/AuthCard'
 import { PrizeImage } from '@/components/PrizeImage'
+import { memberPrice, PLAN } from '@/lib/plan'
 import { DELIVERY_LABELS, DELIVERY_METHODS, deliveryFee, STORE } from '@/lib/store'
 import type { DeliveryMethod, PaymentMethod } from '@/lib/types'
 import { cn, formatSoles } from '@/lib/utils'
@@ -53,7 +54,8 @@ function CheckoutPage() {
   const [address, setAddress] = useState('')
 
   const fee = deliveryFee(delivery) ?? 0
-  const total = (slab?.price_pen ?? 0) + fee
+  const discount = slab && config.isMember ? slab.price_pen - memberPrice(slab.price_pen) : 0
+  const total = (slab?.price_pen ?? 0) - discount + fee
 
   const order = useMutation({
     mutationFn: () =>
@@ -191,6 +193,12 @@ function CheckoutPage() {
               <dt className="text-muted-foreground">Carta</dt>
               <dd className="text-foreground">{formatSoles(slab.price_pen)}</dd>
             </div>
+            {discount > 0 && (
+              <div className="flex justify-between text-primary">
+                <dt>Descuento de miembro ({PLAN.storeDiscountPercent}%)</dt>
+                <dd>−{formatSoles(discount)}</dd>
+              </div>
+            )}
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Entrega</dt>
               <dd className="text-foreground">{fee ? formatSoles(fee) : 'Gratis'}</dd>

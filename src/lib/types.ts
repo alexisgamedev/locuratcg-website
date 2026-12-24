@@ -113,7 +113,7 @@ export interface Order {
   slab_title: string
   cert_number: string
   slab_image: string | null
-  /** Amounts in whole soles */
+  /** Amounts in whole soles. price_pen is what this customer pays, with the member discount if they had it */
   price_pen: number
   shipping_pen: number
   total_pen: number
@@ -144,6 +144,8 @@ export interface OrderInput {
 }
 
 export interface StoreConfig {
+  /** The visitor is an active member, so they pay the member price */
+  isMember: boolean
   cardEnabled: boolean
   /** WhatsApp number in international format, or null when it isn't set */
   whatsapp: string | null

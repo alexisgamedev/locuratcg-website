@@ -1,6 +1,6 @@
 // Server functions for the PSA 10 store: browsing is public, orders need a signed-in user.
 import { createServerFn } from '@tanstack/react-start'
-import { requireUser } from './auth.server'
+import { currentUser, requireUser } from './auth.server'
 import { culqiConfigured } from './culqi.server'
 import { db } from './db.server'
 import {
@@ -8,6 +8,7 @@ import {
   changePaymentMethod,
   createOrder,
   getOrder,
+  hasActiveMembership,
   payOrderWithCard,
   releaseExpiredOrders,
   shopWhatsapp,
@@ -23,7 +24,14 @@ function paymentMethod(v: unknown): PaymentMethod {
 }
 
 export const getStoreConfig = createServerFn({ method: 'GET' }).handler(
-  async (): Promise<StoreConfig> => ({ cardEnabled: culqiConfigured(), whatsapp: shopWhatsapp() }),
+  async (): Promise<StoreConfig> => {
+    const user = currentUser()
+    return {
+      isMember: Boolean(user && hasActiveMembership(user.id)),
+      cardEnabled: culqiConfigured(),
+      whatsapp: shopWhatsapp(),
+    }
+  },
 )
 
 export const listSlabs = createServerFn({ method: 'GET' }).handler(async (): Promise<Slab[]> => {
