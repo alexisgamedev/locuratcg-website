@@ -34,7 +34,6 @@ export function RaffleCard({ raffle }: { raffle: Raffle }) {
             {formatSoles(raffle.retail_value)}
           </span>
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
       </div>
 
       <div className="flex flex-1 flex-col p-5">

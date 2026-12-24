@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight, CalendarClock, Plus, Sparkles, Ticket, Trophy, Users } from 'lucide-react'
+import { ArrowRight, CalendarClock, Plus, ShoppingBag, Sparkles, Ticket, Trophy, Users } from 'lucide-react'
 import { GameFilter, type GameFilterId } from '@/components/GameFilter'
 import { PlanCard } from '@/components/PlanCard'
 import { FeaturedRaffle, pickFeaturedRaffle } from '@/components/FeaturedRaffle'
@@ -120,10 +120,11 @@ function Store() {
           </p>
           <Link
             to="/store"
-            className="mt-8 inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/60 px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-card"
+            className="glow-gold group mt-8 inline-flex w-full items-center justify-center gap-3 rounded-full bg-primary px-9 py-4 text-base font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 sm:w-auto"
           >
+            <ShoppingBag className="h-5 w-5" />
             Ver la tienda
-            <ArrowRight className="h-4 w-4 text-primary" />
+            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
       </div>
