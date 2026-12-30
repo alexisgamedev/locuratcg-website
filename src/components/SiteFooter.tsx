@@ -6,7 +6,7 @@ const COLUMNS = [
   {
     title: 'Club',
     links: [
-      { to: '/store', label: 'Tienda PSA 10' },
+      { to: '/store', label: 'Tienda' },
       { to: '/membership', label: 'Membresía' },
     ],
   },
@@ -37,9 +37,7 @@ export function SiteFooter() {
           <div>
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Qolqa significa “bóveda” en quechua. Somos un club de membresía para coleccionistas de TCG. Con una sola membresía participas
-              automáticamente en todos los sorteos de Pokémon y One Piece y tienes {PLAN.storeDiscountPercent}% de descuento en la
-              tienda.
+              Qolqa, la bóveda Inca. Unete a la comunidad de coleccionistas premium.
             </p>
           </div>
           {COLUMNS.map((col) => (

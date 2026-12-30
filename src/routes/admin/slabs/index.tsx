@@ -28,7 +28,7 @@ function AdminSlabsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="serial">Admin</p>
-          <h1 className="mt-3 font-display text-3xl text-foreground">Tienda PSA 10</h1>
+          <h1 className="mt-3 font-display text-3xl text-foreground">Tienda</h1>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link
