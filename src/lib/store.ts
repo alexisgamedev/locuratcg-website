@@ -46,6 +46,9 @@ export function psaCertUrl(cert: string) {
   return `https://www.psacard.com/cert/${cert}`
 }
 
+/** WhatsApp Business short link for general questions. Order chats use WHATSAPP_NUMBER instead. */
+export const CONTACT_WHATSAPP_URL = 'https://wa.me/message/AWVXL5WPIS2UM1'
+
 /** WhatsApp chat link with the message already written. */
 export function whatsappUrl(phone: string, text: string) {
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
