@@ -23,6 +23,7 @@ Needs Node 22 (uses the built-in `node:sqlite`). To test without touching local 
 - **Who is in a raffle:** anyone whose `current_period_end` is in the future, including members who canceled. Don't check `status` for this; use `isMembershipActive()` or `activeMembers()`.
 - **Equal odds:** each member counts once per raffle.
 - While a raffle is live, `entries_count` is computed from active members. At the draw, the participants are saved to `entries` and the count is fixed.
+- **Never expose how many members there are** outside `/admin`. Public server functions must not send `entries_count` or `draw_note` ("Participante #5 de 24") to the browser, even if the page doesn't show them.
 - The hero shows the live raffle with the highest `retail_value` (`pickFeaturedRaffle`).
 - **Store: PSA 10 slabs only.** The grade is fixed, never a field. Each slab is one physical item with a unique cert number. Any signed-in account can buy; no membership needed.
 - **Member discount:** active members (same rule as raffles) pay `memberPrice()` for slabs, not for shipping. The percentage is `PLAN.storeDiscountPercent`. `createOrder` applies it on the server, and the order's `price_pen` is the discounted price.

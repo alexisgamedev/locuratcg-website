@@ -1,19 +1,11 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight, Users } from 'lucide-react'
 import { GAME_LABELS } from '@/lib/games'
 import type { Raffle } from '@/lib/types'
 import { formatSoles } from '@/lib/utils'
 import { Countdown } from './Countdown'
 import { PrizeImage } from './PrizeImage'
 
-/** "1 miembro participa" / "24 miembros participan" */
-export function participantsLabel(count: number) {
-  const n = Number(count || 0)
-  return n === 1 ? '1 miembro participa' : `${n.toLocaleString('es-PE')} miembros participan`
-}
-
 export function RaffleCard({ raffle }: { raffle: Raffle }) {
-
   return (
     <Link
       to="/raffles/$raffleId"
@@ -39,12 +31,6 @@ export function RaffleCard({ raffle }: { raffle: Raffle }) {
       <div className="flex flex-1 flex-col p-5">
         <p className="serial">{raffle.kicker || 'Sorteo activo'}</p>
         <h3 className="mt-2 font-heading text-lg font-semibold leading-snug text-foreground">{raffle.prize_name}</h3>
-
-        <div className="mt-4 flex items-center gap-2 rounded-lg border border-border bg-background/60 px-3 py-2">
-          <Users className="h-3.5 w-3.5 text-primary" />
-          <span className="text-xs text-muted-foreground">{participantsLabel(raffle.entries_count)}</span>
-          <ArrowUpRight className="ml-auto h-3.5 w-3.5 text-muted-foreground transition-colors group-hover:text-primary" />
-        </div>
 
         <div className="mt-auto flex items-center justify-between pt-5">
           <span className="serial">Se sortea en</span>

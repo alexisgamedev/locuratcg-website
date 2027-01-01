@@ -7,7 +7,7 @@ import { requireAdmin } from './auth.server'
 import { db, newId, now, UPLOADS_DIR } from './db.server'
 import { activeMembers, countActiveMembers, drawDueRaffles, drawRaffle } from './draw.server'
 import { GAME_LABELS } from '@/lib/games'
-import type { Raffle, RaffleEntrant, RaffleInput } from '@/lib/types'
+import type { AdminRaffle, RaffleEntrant, RaffleInput } from '@/lib/types'
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 const IMAGE_TYPES: Record<string, string> = {
@@ -25,7 +25,7 @@ export const adminListRaffles = createServerFn({ method: 'GET' }).handler(async 
       `SELECT * FROM raffles
        ORDER BY CASE status WHEN 'draft' THEN 0 WHEN 'live' THEN 1 ELSE 2 END, draws_at DESC`,
     )
-    .all() as Raffle[]
+    .all() as AdminRaffle[]
   const members = countActiveMembers()
   const { users } = db.prepare('SELECT COUNT(*) AS users FROM users').get() as { users: number }
   return {
@@ -38,7 +38,7 @@ export const adminGetRaffle = createServerFn({ method: 'GET' })
   .validator((d: { id: string }) => ({ id: String(d.id) }))
   .handler(async ({ data }) => {
     requireAdmin()
-    const raffle = (db.prepare('SELECT * FROM raffles WHERE id = ?').get(data.id) as Raffle) ?? null
+    const raffle = (db.prepare('SELECT * FROM raffles WHERE id = ?').get(data.id) as AdminRaffle) ?? null
     // Drawn raffles keep the list of who took part; until then it is whoever is an active member right now.
     const entrants =
       raffle?.status === 'drawn'

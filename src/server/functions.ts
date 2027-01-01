@@ -12,7 +12,7 @@ import {
   verifyPassword,
 } from './auth.server'
 import { createCharge, culqiConfigured } from './culqi.server'
-import { countActiveMembers, drawDueRaffles } from './draw.server'
+import { drawDueRaffles } from './draw.server'
 import { isMembershipActive, PLAN } from '@/lib/plan'
 import type { ClubData, Entry, Membership, Raffle, User } from '@/lib/types'
 
@@ -115,24 +115,20 @@ export const resetPassword = createServerFn({ method: 'POST' })
 
 // ---------- Raffles ----------
 
-/** While a raffle is live, its participants are simply everyone with an active membership. */
-function withParticipants<T extends Raffle>(raffles: T[]): T[] {
-  if (!raffles.some((r) => r.status === 'live')) return raffles
-  const members = countActiveMembers()
-  return raffles.map((r) => (r.status === 'live' ? { ...r, entries_count: members } : r))
-}
+/** Listed one by one so the member counts (entries_count, draw_note) never reach the browser. */
+const PUBLIC_RAFFLE_COLUMNS = `id, game, prize_name, kicker, prize_image, retail_value, status, draws_at,
+  winner_name, winner_initials, created_date, updated_date`
 
 export const listRaffles = createServerFn({ method: 'GET' }).handler(async (): Promise<Raffle[]> => {
   drawDueRaffles()
-  const raffles = db
+  return db
     .prepare(
-      `SELECT * FROM raffles WHERE status IN ('live', 'drawn')
+      `SELECT ${PUBLIC_RAFFLE_COLUMNS} FROM raffles WHERE status IN ('live', 'drawn')
        ORDER BY CASE status WHEN 'live' THEN 0 ELSE 1 END,
                 CASE status WHEN 'live' THEN draws_at END ASC,
                 draws_at DESC`,
     )
     .all() as Raffle[]
-  return withParticipants(raffles)
 })
 
 export const getRaffle = createServerFn({ method: 'GET' })
@@ -140,9 +136,9 @@ export const getRaffle = createServerFn({ method: 'GET' })
   .handler(async ({ data }): Promise<Raffle | null> => {
     drawDueRaffles()
     const raffle = db
-      .prepare(`SELECT * FROM raffles WHERE id = ? AND status != 'draft'`)
+      .prepare(`SELECT ${PUBLIC_RAFFLE_COLUMNS} FROM raffles WHERE id = ? AND status != 'draft'`)
       .get(data.id) as Raffle | undefined
-    return raffle ? withParticipants([raffle])[0] : null
+    return raffle ?? null
   })
 
 // ---------- Membership ----------

@@ -15,8 +15,8 @@ _Last updated: 2026-12-23._
 | Area | State |
 | --- | --- |
 | Membership | One plan: S/ 30 a month at launch (regular price S/ 50). Each payment covers 30 days. Perks: every raffle, and 5% off slabs in the store. |
-| Raffles | Every active member is in every live raffle automatically, with equal odds. |
-| Home page | The hero features the live raffle with the highest prize value (ties: the one that draws first). Below the raffles come a store section (its photo, `public/store-slabs.webp`, is a placeholder) and the membership. |
+| Raffles | Every active member is in every live raffle automatically, with equal odds. The number of members is only visible in the admin area. |
+| Home page | The hero features the live raffle with the highest prize value (ties: the one that draws first). Below the raffles come a store section (its photo, `public/store-slabs.webp`, is a placeholder) and the membership. A WhatsApp contact card closes the page. |
 | Store | PSA 10 slabs only, at `/store`. Paid by card (Culqi) or by Yape/Plin arranged over WhatsApp. Flat-fee shipping or arranged pickup in Lima. |
 | Admin | Raffles, slabs and store orders, with image uploads. |
 | Language and currency | Peruvian Spanish; all amounts in soles. |
@@ -83,7 +83,7 @@ Manage slabs at `/admin/slabs` and orders at `/admin/orders`.
 ```
 src/
   routes/                 one file per page (file-based routing)
-    index.tsx             home (hero, live raffles, store, membership, winners, FAQ)
+    index.tsx             home (hero, live raffles, store, membership, winners, FAQ, contact)
     raffles/index.tsx     /raffles
     raffles/$raffleId.tsx /raffles/:id, with the "you're in" panel
     membership.tsx        the plan + Culqi checkout

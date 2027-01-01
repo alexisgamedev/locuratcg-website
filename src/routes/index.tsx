@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight, CalendarClock, Plus, ShoppingBag, Sparkles, Tag, Ticket, Trophy, Users } from 'lucide-react'
+import { ArrowRight, CalendarClock, MessageCircle, Plus, ShoppingBag, Sparkles, Tag, Ticket, Trophy, Users } from 'lucide-react'
 import { GameFilter, type GameFilterId } from '@/components/GameFilter'
 import { PlanCard } from '@/components/PlanCard'
 import { FeaturedRaffle, pickFeaturedRaffle } from '@/components/FeaturedRaffle'
@@ -8,6 +8,7 @@ import { RaffleCard } from '@/components/RaffleCard'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { PLAN } from '@/lib/plan'
+import { CONTACT_WHATSAPP_URL } from '@/lib/store'
 import type { Raffle } from '@/lib/types'
 import { formatSoles } from '@/lib/utils'
 import { listRaffles } from '@/server/functions'
@@ -64,7 +65,7 @@ function Hero({ stats, featured }: { stats: { label: string; value: string }[]; 
               Ver sorteos activos
             </Link>
           </div>
-          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-6">
+          <dl className="mt-12 grid max-w-lg grid-cols-2 gap-4 border-t border-border pt-6">
             {stats.map((s) => (
               <div key={s.label}>
                 <dt className="serial">{s.label}</dt>
@@ -263,6 +264,31 @@ function Faq() {
   )
 }
 
+function Contact() {
+  return (
+    <section id="contact" className="mx-auto max-w-4xl px-5 pb-16 lg:px-8 lg:pb-24">
+      <div className="flex flex-col gap-6 rounded-2xl border border-border bg-card/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
+          <p className="serial">Contacto</p>
+          <h2 className="mt-3 font-display text-2xl leading-tight text-foreground sm:text-3xl">¿Tienes otra pregunta?</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Escríbenos por WhatsApp y te ayudamos con tu membresía, los sorteos o la tienda.
+          </p>
+        </div>
+        <a
+          href={CONTACT_WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-border bg-background/60 px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-card"
+        >
+          <MessageCircle className="h-4 w-4 text-primary" />
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </section>
+  )
+}
+
 function HomePage() {
   const raffles = Route.useLoaderData()
   const [game, setGame] = useState<GameFilterId>('all')
@@ -271,11 +297,9 @@ function HomePage() {
   const drawn = raffles.filter((r) => r.status === 'drawn')
   const shown = live.filter((r) => game === 'all' || r.game === game)
   const value = live.reduce((sum, r) => sum + Number(r.retail_value || 0), 0)
-  const members = Number(live[0]?.entries_count || 0)
   const stats = [
     { label: 'Premios activos', value: String(live.length) },
     { label: 'Valor en juego', value: formatSoles(value) },
-    { label: 'Miembros en juego', value: members.toLocaleString('es-PE') },
   ]
 
   return (
@@ -311,6 +335,7 @@ function HomePage() {
         <Membership />
         <HallOfFame winners={drawn} />
         <Faq />
+        <Contact />
       </main>
       <SiteFooter />
     </div>
