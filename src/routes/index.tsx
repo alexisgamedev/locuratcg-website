@@ -82,24 +82,19 @@ function Hero({ stats, featured }: { stats: { label: string; value: string }[]; 
 
 const STEPS = [
   {
-    icon: Sparkles,
-    title: 'Hazte miembro',
-    body: 'Un solo plan mensual, sin letra chica. Activas tu membresía y listo.',
-  },
-  {
     icon: Users,
-    title: 'Ya estás participando',
-    body: 'Entras automáticamente a todos los sorteos activos, sin comprar boletos ni hacer nada más.',
+    title: 'Participas automáticamente',
+    body: 'Mientras tu membresía esté activa, participas de todos los sorteos sin hacer nada más.',
   },
   {
     icon: CalendarClock,
-    title: 'Cada semana, un sorteo',
-    body: 'Cada premio tiene su fecha. A esa hora se elige a un miembro al azar, todos con la misma probabilidad.',
+    title: 'Sorteos cada semana',
+    body: 'Se elige a un miembro al azar, todos con la misma probabilidad.',
   },
   {
     icon: Tag,
-    title: 'Ahorras en la tienda',
-    body: `Mientras tu membresía esté activa, tienes ${PLAN.storeDiscountPercent}% de descuento en todos los slabs PSA 10.`,
+    title: 'Descuentos exclusivos',
+    body: `Obten ${PLAN.storeDiscountPercent}% de descuento en toda la tienda.`,
   },
 ]
 
@@ -118,12 +113,11 @@ function Store() {
         <div className="max-w-xl">
           <p className="serial">Tienda</p>
           <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
-            Slabs PSA 10, listos para tu colección.
+            Compra los mejores slabs PSA.
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Vendemos cartas de Pokémon y One Piece graduadas PSA 10. Cada slab es una pieza única, con un certificado que
-            puedes verificar en la web de PSA. No necesitas ser miembro para comprar, pero los miembros tienen{' '}
-            {PLAN.storeDiscountPercent}% de descuento.
+            Vendemos cartas de Pokémon y One Piece certificadas. Nuestros miembros tienen{' '}
+            {PLAN.storeDiscountPercent}% de descuento en todos los articulos.
           </p>
           <Link
             to="/store"
@@ -146,7 +140,7 @@ function Membership() {
         <div className="max-w-xl">
           <p className="serial">Membresía</p>
           <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
-            Un plan. Sorteos y descuentos.
+            La exclusiva comunidad de coleccionistas TCG.
           </h2>
           <ol className="mt-8 space-y-7">
             {STEPS.map((s) => (
@@ -162,7 +156,7 @@ function Membership() {
             ))}
           </ol>
           <Link to="/rules" className="serial mt-8 inline-block transition-colors hover:text-primary">
-            Lee cómo funcionan los sorteos →
+            Lee cómo funcionan →
           </Link>
         </div>
         <PlanCard
