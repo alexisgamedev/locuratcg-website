@@ -65,7 +65,7 @@ function Hero({ stats, featured }: { stats: { label: string; value: string }[]; 
               Ver sorteos activos
             </Link>
           </div>
-          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-6">
+          <dl className="mt-12 grid max-w-lg grid-cols-2 gap-4 border-t border-border pt-6">
             {stats.map((s) => (
               <div key={s.label}>
                 <dt className="serial">{s.label}</dt>
@@ -303,11 +303,9 @@ function HomePage() {
   const drawn = raffles.filter((r) => r.status === 'drawn')
   const shown = live.filter((r) => game === 'all' || r.game === game)
   const value = live.reduce((sum, r) => sum + Number(r.retail_value || 0), 0)
-  const members = Number(live[0]?.entries_count || 0)
   const stats = [
     { label: 'Premios activos', value: String(live.length) },
     { label: 'Valor en juego', value: formatSoles(value) },
-    { label: 'Miembros en juego', value: members.toLocaleString('es-PE') },
   ]
 
   return (
