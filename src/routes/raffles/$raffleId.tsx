@@ -160,17 +160,11 @@ function RafflePage() {
             <p className="serial mt-8">{raffle.kicker || 'Premio'}</p>
             <h1 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">{raffle.prize_name}</h1>
 
-            <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <dl className="mt-8 grid grid-cols-2 gap-4">
               <div className="rounded-xl border border-border bg-card/60 p-4">
                 <dt className="serial">Valor comercial</dt>
                 <dd className="mt-2 font-heading text-lg font-semibold text-foreground">
                   {formatSoles(raffle.retail_value)}
-                </dd>
-              </div>
-              <div className="rounded-xl border border-border bg-card/60 p-4">
-                <dt className="serial">Participantes</dt>
-                <dd className="mt-2 font-heading text-lg font-semibold text-foreground">
-                  {Number(raffle.entries_count || 0).toLocaleString('es-PE')}
                 </dd>
               </div>
               <div className="rounded-xl border border-border bg-card/60 p-4">
@@ -188,7 +182,6 @@ function RafflePage() {
                 <Trophy className="h-5 w-5 text-gold" />
                 <p className="text-sm text-foreground">
                   Ganado por <span className="font-semibold">{raffle.winner_name}</span>
-                  {raffle.draw_note ? ` · ${raffle.draw_note}` : ''}
                 </p>
               </div>
             )}

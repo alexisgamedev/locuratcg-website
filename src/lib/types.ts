@@ -1,6 +1,7 @@
 export type Game = 'pokemon' | 'one_piece'
 export type RaffleStatus = 'draft' | 'live' | 'drawn'
 
+/** What anyone can see about a raffle. It must not reveal how many members there are. */
 export interface Raffle {
   id: string
   game: Game
@@ -10,13 +11,18 @@ export interface Raffle {
   retail_value: number
   status: RaffleStatus
   draws_at: string | null
-  /** Members taking part: everyone with an active membership while live, the snapshot taken at the draw afterwards. */
-  entries_count: number
   winner_name: string | null
   winner_initials: string | null
-  draw_note: string | null
   created_date: string
   updated_date: string
+}
+
+/** A raffle with the member counts, for the admin area only. */
+export interface AdminRaffle extends Raffle {
+  /** Members taking part: everyone with an active membership while live, the snapshot taken at the draw afterwards. */
+  entries_count: number
+  /** Which participant won and out of how many. */
+  draw_note: string | null
 }
 
 export interface User {

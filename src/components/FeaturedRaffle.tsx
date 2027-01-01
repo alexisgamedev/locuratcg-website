@@ -1,11 +1,10 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Users } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { GAME_LABELS } from '@/lib/games'
 import type { Raffle } from '@/lib/types'
 import { formatSoles } from '@/lib/utils'
 import { useCountdown } from './Countdown'
 import { PrizeImage } from './PrizeImage'
-import { participantsLabel } from './RaffleCard'
 
 /** The live raffle with the most valuable prize; ties go to the one that draws first. */
 export function pickFeaturedRaffle(raffles: Raffle[]) {
@@ -42,7 +41,7 @@ function BigCountdown({ target }: { target: string | null }) {
   )
 }
 
-/** Hero widget: the most important live raffle, with its countdown and how many members are in. */
+/** Hero widget: the most important live raffle, with its countdown. */
 export function FeaturedRaffle({ raffle }: { raffle: Raffle | null }) {
   if (!raffle) {
     return (
@@ -108,16 +107,10 @@ export function FeaturedRaffle({ raffle }: { raffle: Raffle | null }) {
             <BigCountdown target={raffle.draws_at} />
           </div>
 
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-              <Users className="h-3.5 w-3.5 shrink-0 text-primary" />
-              {participantsLabel(raffle.entries_count)}
-            </span>
-            <span className="glow-gold inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform group-hover:-translate-y-0.5">
-              Ver sorteo
-              <ArrowRight className="h-4 w-4" />
-            </span>
-          </div>
+          <span className="glow-gold mt-4 flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform group-hover:-translate-y-0.5">
+            Ver sorteo
+            <ArrowRight className="h-4 w-4" />
+          </span>
         </div>
       </Link>
     </div>
