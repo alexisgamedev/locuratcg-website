@@ -95,7 +95,7 @@ const STEPS = [
   {
     icon: Tag,
     title: 'Descuentos exclusivos',
-    body: `Obten descuentos en toda la tienda.`,
+    body: 'Obtén descuentos en toda la tienda.',
   },
 ]
 
@@ -118,7 +118,7 @@ function Store() {
           </h2>
           <p className="mt-4 text-muted-foreground">
             Vendemos cartas de Pokémon y One Piece certificadas. Nuestros miembros tienen{' '}
-            {PLAN.storeDiscountPercent}% de descuento en todos los articulos.
+            {PLAN.storeDiscountPercent}% de descuento en todos los artículos.
           </p>
           <Link
             to="/store"
@@ -141,7 +141,7 @@ function Membership() {
         <div className="max-w-xl">
           <p className="serial">Membresía</p>
           <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
-            Unete a la mejor comunidad de coleccionistas
+            Únete a la mejor comunidad de coleccionistas
           </h2>
           <ol className="mt-8 space-y-7">
             {STEPS.map((s) => (

@@ -37,7 +37,7 @@ export function SiteFooter() {
           <div>
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Qolqa, la bóveda Inca. Unete a la comunidad de coleccionistas premium.
+              Qolqa, la bóveda Inca. Únete a la comunidad de coleccionistas premium.
             </p>
           </div>
           {COLUMNS.map((col) => (
