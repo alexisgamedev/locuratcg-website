@@ -4,7 +4,7 @@ const STORE_DISCOUNT_PERCENT = 5
 /** The club's single subscription. Edit prices here. */
 export const PLAN = {
   id: 'member',
-  name: 'Membresía Qolqa TCG',
+  name: 'Membresía Qolqa Club',
   /** Regular monthly price in Peruvian soles. */
   regularPricePen: 50,
   /** What is charged today, through Culqi. Set it equal to regularPricePen to end the discount. */
