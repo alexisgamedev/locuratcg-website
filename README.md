@@ -8,13 +8,13 @@ The name comes from the Quechua word *qolqa*, vault. The project was previously 
 
 ## Where we are
 
-_Last updated: 2026-12-23._
+_Last updated: 2027-01-02._
 
-**Season zero ("Temporada 0").** The plan is one raffle a week, with the 4th of each cycle carrying the most valuable prize.
+**Season zero ("Temporada 0").** The plan is one raffle a week, with the 4th of each cycle carrying the most valuable prize. The site doesn't mention a schedule, so don't promise one in the copy.
 
 | Area | State |
 | --- | --- |
-| Membership | One plan: S/ 30 a month at launch (regular price S/ 50). Each payment covers 30 days. Perks: every raffle, and 5% off slabs in the store. |
+| Membership | One plan: S/ 29.90 a month at launch (regular price S/ 50). Each payment covers 30 days. Perks: every raffle, and 5% off slabs in the store. |
 | Raffles | Every active member is in every live raffle automatically, with equal odds. The number of members is only visible in the admin area. |
 | Home page | The hero features the live raffle with the highest prize value (ties: the one that draws first). Below the raffles come a store section (its photo, `public/store-slabs.webp`, is a placeholder) and the membership. A WhatsApp contact card closes the page. |
 | Store | PSA 10 slabs only, at `/store`. Paid by card (Culqi) or by Yape/Plin arranged over WhatsApp. Flat-fee shipping or arranged pickup in Lima. |
@@ -25,7 +25,7 @@ _Last updated: 2026-12-23._
 **Before launch**
 
 1. **Clear the old sample raffles from the live database.** New databases start empty, but ones created before this change still hold 8 sample raffles, including three made-up winners shown under "Miembros reales". On the server, run `npm run remove-samples` to list them and `npm run remove-samples -- --yes` to delete them.
-2. **Publish real raffles** from `/admin`, with prize values in soles. Until then the home page shows "El próximo sorteo está por salir".
+2. **Publish real raffles** from `/admin`, with prize values in soles. Until then the home page shows "Muy pronto, un nuevo premio".
 3. **Test a Culqi payment** end to end with test keys.
 4. **Set up the store.** Set the shipping fees in `src/lib/store.ts` (until then only pickup in Lima is offered) and `WHATSAPP_NUMBER` in the host's variables (until then Yape/Plin isn't offered). `/admin/slabs` lists whatever is still missing.
 5. **Set up email.** Password resets are not emailed, and the FAQ promises that winners are announced by email, which nothing does yet.

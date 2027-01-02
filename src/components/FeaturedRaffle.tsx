@@ -47,10 +47,10 @@ export function FeaturedRaffle({ raffle }: { raffle: Raffle | null }) {
     return (
       <div className="relative mx-auto w-full max-w-md lg:max-w-none">
         <div className="relative rounded-[1.75rem] border border-dashed border-border bg-card/60 px-8 py-16 text-center">
-          <p className="serial">Sorteo semanal</p>
-          <p className="mt-4 font-heading text-xl font-semibold text-foreground">El próximo sorteo está por salir.</p>
+          <p className="serial">Próximo sorteo</p>
+          <p className="mt-4 font-heading text-xl font-semibold text-foreground">Muy pronto, un nuevo premio.</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Cada semana sale un nuevo premio. Con tu membresía activa participas sin hacer nada más.
+            Con tu membresía activa participas sin hacer nada más.
           </p>
         </div>
       </div>
@@ -90,7 +90,7 @@ export function FeaturedRaffle({ raffle }: { raffle: Raffle | null }) {
           </div>
           <div className="absolute inset-x-4 bottom-4">
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">
-              {raffle.kicker || 'Sorteo de la semana'} · {GAME_LABELS[raffle.game] || raffle.game}
+              {raffle.kicker || 'Sorteo destacado'} · {GAME_LABELS[raffle.game] || raffle.game}
             </p>
             <p className="mt-1.5 font-heading text-lg font-semibold leading-snug text-white sm:text-xl">
               {raffle.prize_name}

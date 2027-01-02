@@ -195,7 +195,7 @@ function DashboardPage() {
           <div className="mt-4 rounded-2xl border border-dashed border-border p-12 text-center">
             <Ticket className="mx-auto h-5 w-5 text-muted-foreground" />
             <p className="mt-3 text-sm text-muted-foreground">
-              No hay sorteos abiertos ahora mismo. Cada semana sale uno nuevo.
+              No hay sorteos abiertos ahora mismo. ¡Vuelve pronto!
             </p>
           </div>
         ) : (

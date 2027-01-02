@@ -182,7 +182,7 @@ export const startCheckout = createServerFn({ method: 'POST' }).handler(async ()
   return {
     configured: true as const,
     publicKey: process.env.CULQI_PUBLIC_KEY as string,
-    amountCents: PLAN.pricePen * 100,
+    amountCents: Math.round(PLAN.pricePen * 100),
     title: 'Qolqa TCG',
     description: `${PLAN.name} — 1 mes`,
   }
@@ -197,7 +197,7 @@ export const confirmPayment = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     const user = requireUser()
     if (!culqiConfigured()) throw new Error('Los pagos aún no están configurados.')
-    const amountCents = PLAN.pricePen * 100
+    const amountCents = Math.round(PLAN.pricePen * 100)
 
     const charge = await createCharge({
       tokenId: data.tokenId,
