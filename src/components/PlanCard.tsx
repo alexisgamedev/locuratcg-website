@@ -17,11 +17,6 @@ export function PlanCard({ action }: { action: ReactNode }) {
         <p className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="font-display text-5xl text-foreground">S/ {PLAN.pricePen}</span>
           <span className="text-sm text-muted-foreground">/mes</span>
-          {PLAN_DISCOUNTED && (
-            <span className="text-lg text-muted-foreground line-through decoration-stone/70">
-              <span className="sr-only">Precio regular: </span>S/ {PLAN.regularPricePen}
-            </span>
-          )}
         </p>
         <p className="mt-3 text-sm text-muted-foreground">{PLAN.tagline}</p>
       </div>

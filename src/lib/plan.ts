@@ -8,7 +8,7 @@ export const PLAN = {
   /** Regular monthly price in Peruvian soles. */
   regularPricePen: 50,
   /** What is charged today, through Culqi. Set it equal to regularPricePen to end the discount. */
-  pricePen: 30,
+  pricePen: 29.90,
   /** Days of membership each payment covers. */
   periodDays: 30,
   storeDiscountPercent: STORE_DISCOUNT_PERCENT,

@@ -95,7 +95,7 @@ const STEPS = [
   {
     icon: Tag,
     title: 'Descuentos exclusivos',
-    body: `Obten ${PLAN.storeDiscountPercent}% de descuento en toda la tienda.`,
+    body: `Obten descuentos en toda la tienda.`,
   },
 ]
 
@@ -114,7 +114,7 @@ function Store() {
         <div className="max-w-xl">
           <p className="serial">Tienda</p>
           <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
-            Compra los mejores slabs PSA.
+            Compra los mejores slabs PSA
           </h2>
           <p className="mt-4 text-muted-foreground">
             Vendemos cartas de Pokémon y One Piece certificadas. Nuestros miembros tienen{' '}
@@ -141,7 +141,7 @@ function Membership() {
         <div className="max-w-xl">
           <p className="serial">Membresía</p>
           <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
-            La exclusiva comunidad de coleccionistas TCG.
+            Unete a la mejor comunidad de coleccionistas
           </h2>
           <ol className="mt-8 space-y-7">
             {STEPS.map((s) => (
@@ -157,7 +157,7 @@ function Membership() {
             ))}
           </ol>
           <Link to="/rules" className="serial mt-8 inline-block transition-colors hover:text-primary">
-            Lee cómo funcionan →
+            Aprende cómo funcionan →
           </Link>
         </div>
         <PlanCard
