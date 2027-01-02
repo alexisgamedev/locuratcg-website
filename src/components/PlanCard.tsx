@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Check } from 'lucide-react'
 import { PLAN, PLAN_DISCOUNTED } from '@/lib/plan'
+import { formatSoles } from '@/lib/utils'
 
 /** The club's single subscription: price (with the launch discount, if any), perks and a call to action. */
 export function PlanCard({ action }: { action: ReactNode }) {
@@ -15,7 +16,7 @@ export function PlanCard({ action }: { action: ReactNode }) {
       <div className="relative">
         <p className="serial">{PLAN.name}</p>
         <p className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="font-display text-5xl text-foreground">S/ {PLAN.pricePen}</span>
+          <span className="font-display text-5xl text-foreground">{formatSoles(PLAN.pricePen)}</span>
           <span className="text-sm text-muted-foreground">/mes</span>
         </p>
         <p className="mt-3 text-sm text-muted-foreground">{PLAN.tagline}</p>

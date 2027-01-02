@@ -8,6 +8,7 @@ import { SiteLayout } from '@/components/SiteLayout'
 import { useAuth } from '@/lib/auth'
 import { openCulqiCheckout } from '@/lib/culqi'
 import { PLAN, PLAN_DISCOUNTED } from '@/lib/plan'
+import { formatSoles } from '@/lib/utils'
 import { confirmPayment, getMyClub, startCheckout } from '@/server/functions'
 
 export const Route = createFileRoute('/membership')({
@@ -80,7 +81,7 @@ function MembershipPage() {
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
           <p className="text-xs leading-relaxed text-muted-foreground">
             {PLAN_DISCOUNTED
-              ? `Precio de lanzamiento: S/ ${PLAN.pricePen} al mes en lugar de S/ ${PLAN.regularPricePen}. `
+              ? `Precio de lanzamiento: ${formatSoles(PLAN.pricePen)} al mes en lugar de ${formatSoles(PLAN.regularPricePen)}. `
               : ''}
             Se paga en soles (PEN) a través de Culqi. Cada pago cubre {PLAN.periodDays} días y empiezas a participar
             apenas Culqi lo aprueba.

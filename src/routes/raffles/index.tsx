@@ -49,7 +49,7 @@ function RafflesPage() {
         {shown.length === 0 && (
           <div className="mt-10 rounded-2xl border border-dashed border-border p-14 text-center">
             <p className="font-heading text-lg text-foreground">Aún no hay sorteos abiertos de este juego.</p>
-            <p className="mt-2 text-sm text-muted-foreground">Cada semana salen nuevos sorteos. ¡Vuelve pronto!</p>
+            <p className="mt-2 text-sm text-muted-foreground">Pronto habrá nuevos sorteos. ¡Vuelve a visitarnos!</p>
           </div>
         )}
       </section>

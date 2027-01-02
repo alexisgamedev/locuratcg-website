@@ -15,7 +15,6 @@ export const PLAN = {
   tagline: 'Un solo plan: todos los sorteos y descuento en la tienda.',
   perks: [
     'Participas automáticamente en todos los sorteos activos',
-    'Un sorteo nuevo cada semana',
     `${STORE_DISCOUNT_PERCENT}% de descuento en todos los slabs de la tienda`,
     'Las mismas probabilidades para todos los miembros',
     'Cancela cuando quieras desde tu cuenta',

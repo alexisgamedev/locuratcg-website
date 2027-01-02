@@ -46,7 +46,7 @@ function EntryPanel({ raffle }: { raffle: Raffle }) {
       <div className="rounded-2xl border border-border bg-card p-6">
         <p className="serial">Participa en este sorteo</p>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Todos los miembros participan automáticamente. Hazte miembro por S/ {PLAN.pricePen} al mes y entras a este
+          Todos los miembros participan automáticamente. Hazte miembro por {formatSoles(PLAN.pricePen)} al mes y entras a este
           sorteo y a todos los demás.
         </p>
         <div className="mt-6 flex flex-col gap-2">

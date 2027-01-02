@@ -38,7 +38,7 @@ function Hero({ stats, featured }: { stats: { label: string; value: string }[]; 
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            Temporada 0 · Un sorteo cada semana
+            Temporada 0
           </p>
           <h1 className="mt-6 font-display text-[2.6rem] leading-[0.98] tracking-tight text-foreground sm:text-6xl lg:text-[4.4rem]">
             Quédate con las cartas
@@ -89,7 +89,7 @@ const STEPS = [
   },
   {
     icon: CalendarClock,
-    title: 'Sorteos cada semana',
+    title: 'Sorteos justos',
     body: 'Se elige a un miembro al azar, todos con la misma probabilidad.',
   },
   {
@@ -326,7 +326,7 @@ function HomePage() {
           {shown.length === 0 && (
             <div className="mt-8 rounded-2xl border border-dashed border-border p-14 text-center">
               <p className="font-heading text-lg text-foreground">No hay sorteos abiertos de este juego por ahora.</p>
-              <p className="mt-2 text-sm text-muted-foreground">Cada semana salen nuevos sorteos. ¡Vuelve pronto!</p>
+              <p className="mt-2 text-sm text-muted-foreground">Pronto habrá nuevos sorteos. ¡Vuelve a visitarnos!</p>
             </div>
           )}
         </section>

@@ -3,6 +3,7 @@ import { BadgeCheck, ShieldCheck, Timer, Users } from 'lucide-react'
 import { PageHero } from '@/components/PageHero'
 import { SiteLayout } from '@/components/SiteLayout'
 import { PLAN, PLAN_DISCOUNTED } from '@/lib/plan'
+import { formatSoles } from '@/lib/utils'
 
 export const Route = createFileRoute('/rules')({
   head: () => ({
@@ -21,7 +22,7 @@ const RULES = [
   {
     icon: BadgeCheck,
     title: 'Una sola membresía',
-    body: `Hay un único plan mensual${PLAN_DISCOUNTED ? `: S/ ${PLAN.pricePen} al mes como precio de lanzamiento (el precio regular es S/ ${PLAN.regularPricePen})` : ` de S/ ${PLAN.pricePen}`}. Cada pago cubre ${PLAN.periodDays} días de membresía.`,
+    body: `Hay un único plan mensual${PLAN_DISCOUNTED ? `: ${formatSoles(PLAN.pricePen)} al mes como precio de lanzamiento (el precio regular es ${formatSoles(PLAN.regularPricePen)})` : ` de ${formatSoles(PLAN.pricePen)}`}. Cada pago cubre ${PLAN.periodDays} días de membresía.`,
   },
   {
     icon: Users,
